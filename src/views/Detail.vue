@@ -23,13 +23,13 @@
     </div>
 
     <div class="action-bar">
-      <button class="action-btn" @click="handleLike">
-        <span class="action-icon">❤️</span>
-        <span class="action-count">{{likesCount}}</span>
+      <button class="action-btn" :class="{ 'action-btn--liked': isLiked }" @click="handleLike">
+        <span class="action-icon" :class="{ 'icon--red': isLiked }">{{isLiked ? '❤️' : '🤍'}}</span>
+        <span class="action-count" :class="{ 'count--highlighted': isLiked }">{{likesCount}}</span>
       </button>
-      <button class="action-btn" @click="handleFavorite">
-        <span class="action-icon">⭐</span>
-        <span class="action-count">{{favoritesCount}}</span>
+      <button class="action-btn" :class="{ 'action-btn--favorited': isFavorited }" @click="handleFavorite">
+        <span class="action-icon" :class="{ 'icon--yellow': isFavorited }">{{isFavorited ? '⭐' : '☆'}}</span>
+        <span class="action-count" :class="{ 'count--highlighted': isFavorited }">{{favoritesCount}}</span>
       </button>
       <button class="action-btn" @click="scrollToComments">
         <span class="action-icon">💬</span>
@@ -314,15 +314,52 @@
     background-color: #f0f0f0;
   }
 
+  .action-btn--liked {
+    background-color: rgba(255, 228, 228);
+  }
+
+  .action-btn--liked:hover {
+    background-color: rgba(255, 210, 210);
+  }
+
+  .action-btn--favorited {
+    background-color: rgba(255, 248, 220);
+  }
+
+  .action-btn--favorited:hover {
+    background-color: rgba(255, 238, 190);
+  }
+
   .action-icon {
     font-size: 24px;
     margin-bottom: 4px;
+  }
+
+  .icon--red {
+    color: #ff4d4f;
+  }
+
+  .icon--yellow {
+    color: #faad14;
   }
 
   .action-count,
   .action-text {
     font-size: 12px;
     color: #666;
+    font-weight: 500;
+  }
+
+  .count--highlighted {
+    font-weight: 700;
+  }
+
+  .action-btn--liked .action-count {
+    color: #ff4d4f;
+  }
+
+  .action-btn--favorited .action-count {
+    color: #faad14;
   }
 
   .comments-section {
