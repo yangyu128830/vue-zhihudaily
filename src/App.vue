@@ -1,18 +1,6 @@
 <template>
   <div id="app">
-    <header class="header">
-      <nav class="inner">
-        <router-link to="/">
-          <img src="./assets/logo.png" alt="" class="zhihu-logo">
-        </router-link>
-        <router-link to="/">
-          知乎日报
-        </router-link>
-        <a href="https://github.com/qieguo2016/vue-zhihu" target="_blank" class="github">
-          Built with Vue.js 2.0
-        </a>
-      </nav>
-    </header>
+    <HeaderNavbar />
     <transition
       name="slide"
       :enter-active-class="enterActiveClass"
@@ -25,16 +13,21 @@
 </template>
 
 <script>
+  import HeaderNavbar from './components/HeaderNavbar.vue'
+
   export default {
-    data () {
+    components: {
+      HeaderNavbar: HeaderNavbar
+    },
+    data: function () {
       return {
         enterActiveClass: 'animated fadeInRight'
       }
     },
     watch: {
-      '$route' (to, from) {
-        const toDepth = to.path.split('/').length
-        const fromDepth = from.path.split('/').length
+      '$route': function (to, from) {
+        var toDepth = to.path.split('/').length
+        var fromDepth = from.path.split('/').length
         if (toDepth > fromDepth) {
           this.enterActiveClass = 'animated fadeInRight'
         } else {
@@ -61,49 +54,12 @@
                   "Microsoft YaHei",
                   sans-serif;
     -webkit-font-smoothing: antialiased;
-    /*background: #f6f6f6;*/
-  }
-  .inner,
-  .view {
-    max-width: 800px;
-    margin: auto;
-  }
-  .header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    background-color: #009dd7;
-    z-index: 100;
-  }
-  .inner {
-    padding: 5px 10px;
-  }
-  .zhihu-logo {
-    height: 30px;
-  }
-  .inner > a {
-    display: inline-block;
-    color: #fff;
-    vertical-align: middle;
-    padding-right: 6px;
-    font-size: 16px;
-    line-height: 30px;
-    font-weight: bold;
-  }
-  .inner a.router-link-active {
-    font-weight: bold;
-  }
-  .inner > a:hover,
-  .inner > a:focus {
-    text-decoration: none;
-    outline: none;
-  }
-  .github {
-    float: right;
+    margin: 0;
     padding: 0;
   }
   .view {
-    padding-top: 40px;
+    max-width: 800px;
+    margin: auto;
+    padding-top: 45px;
   }
 </style>
