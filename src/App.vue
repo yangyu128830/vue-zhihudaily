@@ -1,7 +1,6 @@
 <template>
-  <div id="app" :class="rootClass">
+  <div id="app" :class="themeClass">
     <HeaderNavbar />
-    <ReadingSettings />
     <transition
       name="slide"
       :enter-active-class="enterActiveClass"
@@ -10,30 +9,24 @@
         <router-view class="view"></router-view>
       </keep-alive>
     </transition>
+    <ReadingSettingsPanel />
   </div>
 </template>
 
 <script>
   import HeaderNavbar from './components/HeaderNavbar.vue'
-  import ReadingSettings from './components/ReadingSettings.vue'
+  import ReadingSettingsPanel from './components/ReadingSettingsPanel.vue'
 
   export default {
     components: {
       HeaderNavbar: HeaderNavbar,
-      ReadingSettings: ReadingSettings
+      ReadingSettingsPanel: ReadingSettingsPanel
     },
     computed: {
-      readingMode () {
-        return this.$store.state.readingSettings.mode
-      },
-      fontSizeLevel () {
-        return this.$store.state.readingSettings.fontSizeLevel
-      },
-      rootClass () {
-        return [
-          'reading-mode--' + this.readingMode,
-          'font-size--' + this.fontSizeLevel
-        ]
+      themeClass: function () {
+        const theme = this.$store.state.readingTheme
+        const fontSize = this.$store.state.fontSizeLevel
+        return 'theme-' + theme + ' font-size-' + fontSize
       }
     },
     data: function () {
@@ -82,288 +75,247 @@
     box-sizing: border-box;
   }
 
-  .reading-mode--dark {
-    background-color: #1a1a1a;
+  /* 字体大小样式 - 四档调节 */
+  .font-size-1 {
+    --base-font-size: 14px;
+    --title-font-size: 24px;
+    --subtitle-font-size: 16px;
+  }
+  .font-size-1 .media-body,
+  .font-size-1 .article-body,
+  .font-size-1 .article-body p {
+    font-size: 14px !important;
+  }
+  .font-size-1 .detail-title {
+    font-size: 24px !important;
+  }
+  .font-size-1 .list-title {
+    font-size: 14px !important;
   }
 
-  .reading-mode--dark body,
-  .reading-mode--dark #app {
-    background-color: #1a1a1a;
+  .font-size-2 {
+    --base-font-size: 16px;
+    --title-font-size: 30px;
+    --subtitle-font-size: 18px;
+  }
+  .font-size-2 .media-body,
+  .font-size-2 .article-body,
+  .font-size-2 .article-body p {
+    font-size: 16px !important;
+  }
+  .font-size-2 .detail-title {
+    font-size: 30px !important;
+  }
+  .font-size-2 .list-title {
+    font-size: 16px !important;
   }
 
-  .reading-mode--dark .view {
-    background-color: #1a1a1a;
+  .font-size-3 {
+    --base-font-size: 18px;
+    --title-font-size: 34px;
+    --subtitle-font-size: 20px;
+  }
+  .font-size-3 .media-body,
+  .font-size-3 .article-body,
+  .font-size-3 .article-body p {
+    font-size: 18px !important;
+  }
+  .font-size-3 .detail-title {
+    font-size: 34px !important;
+  }
+  .font-size-3 .list-title {
+    font-size: 18px !important;
   }
 
-  .reading-mode--dark .list-page,
-  .reading-mode--dark .detail-page {
-    background-color: #1a1a1a;
+  .font-size-4 {
+    --base-font-size: 20px;
+    --title-font-size: 38px;
+    --subtitle-font-size: 22px;
+  }
+  .font-size-4 .media-body,
+  .font-size-4 .article-body,
+  .font-size-4 .article-body p {
+    font-size: 20px !important;
+  }
+  .font-size-4 .detail-title {
+    font-size: 38px !important;
+  }
+  .font-size-4 .list-title {
+    font-size: 20px !important;
   }
 
-  .reading-mode--dark .media-body {
+  /* 深色主题样式 */
+  .theme-dark {
+    background-color: #1a1a1a;
     color: #e0e0e0;
   }
-
-  .reading-mode--dark .list-title {
-    background-color: #2d2d2d;
+  .theme-dark .view {
+    background-color: #1a1a1a;
   }
-
-  .reading-mode--dark .article-body {
+  .theme-dark .media {
+    background-color: #2a2a2a;
+    border-bottom-color: #3a3a3a;
+  }
+  .theme-dark .media-body {
     color: #e0e0e0;
   }
-
-  .reading-mode--dark .author-info {
-    background-color: #252525;
-    border-bottom-color: #333;
+  .theme-dark .list-title {
+    background-color: #2a2a2a;
+    color: #00a8e8;
   }
-
-  .reading-mode--dark .author-name {
+  .theme-dark .detail-page {
+    background-color: #1a1a1a;
+  }
+  .theme-dark .article-body {
     color: #e0e0e0;
   }
-
-  .reading-mode--dark .action-bar {
-    background-color: #252525;
-    border-top-color: #333;
-    border-bottom-color: #333;
+  .theme-dark .article-body p,
+  .theme-dark .article-body h1,
+  .theme-dark .article-body h2,
+  .theme-dark .article-body h3,
+  .theme-dark .article-body h4,
+  .theme-dark .article-body h5,
+  .theme-dark .article-body h6 {
+    color: #e0e0e0 !important;
   }
-
-  .reading-mode--dark .comments-section {
-    background-color: #252525;
+  .theme-dark .article-body a {
+    color: #00a8e8;
   }
-
-  .reading-mode--dark .section-title {
+  .theme-dark .author-info {
+    background-color: #2a2a2a;
+    border-bottom-color: #3a3a3a;
+  }
+  .theme-dark .author-name {
     color: #e0e0e0;
-    border-bottom-color: #009dd7;
   }
-
-  .reading-mode--dark .comment-input-box,
-  .reading-mode--dark .comments-list {
+  .theme-dark .action-bar {
+    background-color: #2a2a2a;
+    border-top-color: #3a3a3a;
+    border-bottom-color: #3a3a3a;
+  }
+  .theme-dark .comments-section {
+    background-color: #1a1a1a;
+  }
+  .theme-dark .section-title {
+    color: #e0e0e0;
+    border-bottom-color: #00a8e8;
+  }
+  .theme-dark .comment-input-box {
     background-color: #2a2a2a;
   }
-
-  .reading-mode--dark .comment-textarea {
-    background-color: #333;
-    border-color: #444;
+  .theme-dark .comment-textarea {
+    background-color: #3a3a3a;
+    border-color: #4a4a4a;
     color: #e0e0e0;
   }
-
-  .reading-mode--dark .comment-textarea:focus {
-    border-color: #009dd7;
+  .theme-dark .comments-list {
+    background-color: #2a2a2a;
   }
-
-  .reading-mode--dark .comment-text {
+  .theme-dark .comment-item {
+    border-bottom-color: #3a3a3a;
+  }
+  .theme-dark .commenter-name {
+    color: #e0e0e0;
+  }
+  .theme-dark .comment-text {
     color: #b0b0b0;
   }
-
-  .reading-mode--dark .commenter-name {
-    color: #e0e0e0;
+  .theme-dark .no-comments {
+    color: #808080;
   }
 
-  .reading-mode--dark .action-btn:hover {
-    background-color: #333;
+  /* 护眼主题样式 */
+  .theme-eye {
+    background-color: #f2f9e8;
+    color: #333;
   }
-
-  .reading-mode--dark .action-btn--liked {
-    background-color: rgba(255, 100, 100, 0.15);
+  .theme-eye .view {
+    background-color: #f2f9e8;
   }
-
-  .reading-mode--dark .action-btn--favorited {
-    background-color: rgba(250, 173, 20, 0.15);
+  .theme-eye .media {
+    background-color: #f8fcf2;
+    border-bottom-color: #e0ecc8;
   }
-
-  .reading-mode--eyeCare {
-    background-color: #fdf6e3;
+  .theme-eye .media-body {
+    color: #4a4a4a;
   }
-
-  .reading-mode--eyeCare body,
-  .reading-mode--eyeCare #app {
-    background-color: #fdf6e3;
+  .theme-eye .list-title {
+    background-color: #8bc34a;
+    color: #fff;
   }
-
-  .reading-mode--eyeCare .view {
-    background-color: #fdf6e3;
+  .theme-eye .detail-page {
+    background-color: #f2f9e8;
   }
-
-  .reading-mode--eyeCare .list-page,
-  .reading-mode--eyeCare .detail-page {
-    background-color: #fdf6e3;
+  .theme-eye .article-body {
+    color: #4a4a4a;
   }
-
-  .reading-mode--eyeCare .media-body {
-    color: #4b5320;
+  .theme-eye .article-body p,
+  .theme-eye .article-body h1,
+  .theme-eye .article-body h2,
+  .theme-eye .article-body h3,
+  .theme-eye .article-body h4,
+  .theme-eye .article-body h5,
+  .theme-eye .article-body h6 {
+    color: #4a4a4a !important;
   }
-
-  .reading-mode--eyeCare .list-title {
-    background-color: #b58900;
+  .theme-eye .article-body a {
+    color: #689f38;
   }
-
-  .reading-mode--eyeCare .article-body {
-    color: #4b5320;
+  .theme-eye .author-info {
+    background-color: #e8f5e0;
+    border-bottom-color: #c8e0b0;
   }
-
-  .reading-mode--eyeCare .author-info {
-    background-color: #f5ead6;
-    border-bottom-color: #e6dbb9;
+  .theme-eye .author-name {
+    color: #33691e;
   }
-
-  .reading-mode--eyeCare .author-name {
-    color: #4b5320;
+  .theme-eye .action-bar {
+    background-color: #e8f5e0;
+    border-top-color: #c8e0b0;
+    border-bottom-color: #c8e0b0;
   }
-
-  .reading-mode--eyeCare .action-bar {
-    background-color: #f5ead6;
-    border-top-color: #e6dbb9;
-    border-bottom-color: #e6dbb9;
+  .theme-eye .comments-section {
+    background-color: #f2f9e8;
   }
-
-  .reading-mode--eyeCare .comments-section {
-    background-color: #f5ead6;
+  .theme-eye .section-title {
+    color: #33691e;
+    border-bottom-color: #8bc34a;
   }
-
-  .reading-mode--eyeCare .section-title {
-    color: #4b5320;
-    border-bottom-color: #b58900;
+  .theme-eye .comment-input-box {
+    background-color: #f8fcf2;
   }
-
-  .reading-mode--eyeCare .comment-input-box,
-  .reading-mode--eyeCare .comments-list {
-    background-color: #fdf6e3;
-  }
-
-  .reading-mode--eyeCare .comment-textarea {
+  .theme-eye .comment-textarea {
     background-color: #fff;
-    border-color: #e6dbb9;
-    color: #4b5320;
+    border-color: #c8e0b0;
+    color: #4a4a4a;
+  }
+  .theme-eye .comments-list {
+    background-color: #f8fcf2;
+  }
+  .theme-eye .comment-item {
+    border-bottom-color: #e0ecc8;
+  }
+  .theme-eye .commenter-name {
+    color: #33691e;
+  }
+  .theme-eye .comment-text {
+    color: #666;
+  }
+  .theme-eye .no-comments {
+    color: #888;
   }
 
-  .reading-mode--eyeCare .comment-textarea:focus {
-    border-color: #b58900;
+  /* 主题过渡动画 */
+  #app {
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
-
-  .reading-mode--eyeCare .comment-text {
-    color: #6c7154;
-  }
-
-  .reading-mode--eyeCare .commenter-name {
-    color: #4b5320;
-  }
-
-  .reading-mode--eyeCare .action-btn:hover {
-    background-color: #e6dbb9;
-  }
-
-  .reading-mode--eyeCare .submit-btn {
-    background-color: #b58900;
-  }
-
-  .reading-mode--eyeCare .submit-btn:hover {
-    background-color: #9a7300;
-  }
-
-  .font-size--1 .media-body {
-    font-size: 14px;
-  }
-
-  .font-size--1 .article-body {
-    font-size: 14px;
-  }
-
-  .font-size--1 .zhihu-title {
-    font-size: 24px;
-  }
-
-  .font-size--1 .detail-title {
-    font-size: 22px;
-  }
-
-  .font-size--2 .media-body {
-    font-size: 16px;
-  }
-
-  .font-size--2 .article-body {
-    font-size: 16px;
-  }
-
-  .font-size--2 .zhihu-title {
-    font-size: 30px;
-  }
-
-  .font-size--2 .detail-title {
-    font-size: 28px;
-  }
-
-  .font-size--3 .media-body {
-    font-size: 18px;
-  }
-
-  .font-size--3 .article-body {
-    font-size: 18px;
-  }
-
-  .font-size--3 .zhihu-title {
-    font-size: 36px;
-  }
-
-  .font-size--3 .detail-title {
-    font-size: 32px;
-  }
-
-  .font-size--4 .media-body {
-    font-size: 20px;
-  }
-
-  .font-size--4 .article-body {
-    font-size: 20px;
-  }
-
-  .font-size--4 .zhihu-title {
-    font-size: 40px;
-  }
-
-  .font-size--4 .detail-title {
-    font-size: 36px;
-  }
-
-  .article-body {
-    transition: font-size 0.2s ease, color 0.3s ease;
-  }
-
-  .list-page,
-  .detail-page {
-    transition: background-color 0.3s ease;
-  }
-
-  .media-body {
-    transition: font-size 0.2s ease, color 0.3s ease;
-  }
-
-  @media (max-width: 800px) {
-    .font-size--1 .zhihu-title {
-      font-size: 16px;
-    }
-    .font-size--1 .detail-title {
-      font-size: 14px;
-    }
-
-    .font-size--2 .zhihu-title {
-      font-size: 18px;
-    }
-    .font-size--2 .detail-title {
-      font-size: 16px;
-    }
-
-    .font-size--3 .zhihu-title {
-      font-size: 20px;
-    }
-    .font-size--3 .detail-title {
-      font-size: 18px;
-    }
-
-    .font-size--4 .zhihu-title {
-      font-size: 22px;
-    }
-    .font-size--4 .detail-title {
-      font-size: 20px;
-    }
+  .media,
+  .article-body,
+  .list-title,
+  .author-info,
+  .action-bar,
+  .comments-section,
+  .comment-input-box,
+  .comments-list {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
   }
 </style>

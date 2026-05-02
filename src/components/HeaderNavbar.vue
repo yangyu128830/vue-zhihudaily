@@ -25,6 +25,11 @@
       </div>
       
       <div class="right-section">
+        <button class="reading-settings-btn" @click="toggleReadingSettings" title="阅读设置">
+          <span class="settings-icon">📖</span>
+          <span class="settings-text">阅读设置</span>
+        </button>
+        
         <div class="search-box">
           <input 
             type="text" 
@@ -37,11 +42,6 @@
           <button class="search-btn" @click="handleSearch">
             🔍
           </button>
-        </div>
-        
-        <div class="reading-settings-btn" @click="openReadingSettings">
-          <span class="settings-icon">📖</span>
-          <span class="settings-label">阅读设置</span>
         </div>
         
         <div class="user-area">
@@ -105,14 +105,15 @@
           this.$router.push({ path: '/hot', query: { q: keyword } })
         }
       },
-      openReadingSettings: function () {
-        this.$store.dispatch('SHOW_READING_SETTINGS')
+      toggleReadingSettings: function () {
+        this.$store.dispatch('TOGGLE_READING_SETTINGS_PANEL')
       }
     },
     beforeMount: function () {
       if (!this.currentUser) {
         fetchCurrentUser(this.$store)
       }
+      this.$store.dispatch('INIT_READING_SETTINGS')
     }
   }
 </script>
@@ -171,6 +172,28 @@
     text-decoration: none;
     white-space: nowrap;
   }
+  .reading-settings-btn {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 14px;
+    margin-right: 12px;
+    border: none;
+    border-radius: 18px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .reading-settings-btn:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+  .settings-icon {
+    margin-right: 6px;
+    font-size: 16px;
+  }
   .search-box {
     display: flex;
     align-items: center;
@@ -204,28 +227,6 @@
   }
   .search-btn:hover {
     background-color: rgba(255, 255, 255, 0.35);
-  }
-  .reading-settings-btn {
-    display: flex;
-    align-items: center;
-    padding: 6px 14px;
-    border-radius: 18px;
-    background-color: rgba(255, 255, 255, 0.2);
-    cursor: pointer;
-    transition: all 0.3s ease;
-    margin-left: 16px;
-  }
-  .reading-settings-btn:hover {
-    background-color: rgba(255, 255, 255, 0.3);
-  }
-  .settings-icon {
-    font-size: 16px;
-    margin-right: 6px;
-  }
-  .settings-label {
-    font-size: 14px;
-    color: #fff;
-    white-space: nowrap;
   }
   .nav-menu {
     display: flex;
