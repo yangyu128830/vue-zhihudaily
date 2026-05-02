@@ -30,7 +30,10 @@ const store = new Vuex.Store({
       x: 0,
       y: 0,
       news: null
-    }
+    },
+    readingTheme: 'light',
+    fontSizeLevel: 2,
+    readingSettingsPanelVisible: false
   },
   actions: {
 
@@ -227,6 +230,29 @@ const store = new Vuex.Store({
 
     HIDE_RIGHT_CLICK_MENU ({ commit, state }) {
       commit('SET_RIGHT_CLICK_MENU', { visible: false, x: 0, y: 0, news: null })
+    },
+
+    TOGGLE_READING_SETTINGS_PANEL ({ commit, state }) {
+      commit('SET_READING_SETTINGS_PANEL_VISIBLE', !state.readingSettingsPanelVisible)
+    },
+
+    SET_READING_THEME ({ commit, state }, theme) {
+      commit('SET_READING_THEME', theme)
+    },
+
+    SET_FONT_SIZE_LEVEL ({ commit, state }, level) {
+      commit('SET_FONT_SIZE_LEVEL', level)
+    },
+
+    INIT_READING_SETTINGS ({ commit, state }) {
+      const savedTheme = localStorage.getItem('readingTheme')
+      const savedFontSize = localStorage.getItem('fontSizeLevel')
+      if (savedTheme) {
+        commit('SET_READING_THEME', savedTheme)
+      }
+      if (savedFontSize) {
+        commit('SET_FONT_SIZE_LEVEL', parseInt(savedFontSize))
+      }
     }
   },
   mutations: {
@@ -334,6 +360,20 @@ const store = new Vuex.Store({
     REMOVE_NEWS_FROM_LIST (state, newsId) {
       state.hotNews = state.hotNews.filter(item => item.id !== newsId)
       state.searchResults = state.searchResults.filter(item => item.id !== newsId)
+    },
+
+    SET_READING_SETTINGS_PANEL_VISIBLE (state, visible) {
+      state.readingSettingsPanelVisible = visible
+    },
+
+    SET_READING_THEME (state, theme) {
+      state.readingTheme = theme
+      localStorage.setItem('readingTheme', theme)
+    },
+
+    SET_FONT_SIZE_LEVEL (state, level) {
+      state.fontSizeLevel = level
+      localStorage.setItem('fontSizeLevel', level.toString())
     }
   }
 })
