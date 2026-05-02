@@ -25,7 +25,10 @@ import {
   mockTopicSubscriptions,
   mockTopicArticles,
   mockArticleLikes,
-  mockArticleComments
+  mockArticleComments,
+  mockReadingHistory,
+  mockRecentReading,
+  mockReadingStatistics
 } from './mockData'
 
 const delay = (ms = 300) => new Promise(resolve => setTimeout(resolve, ms))
@@ -506,5 +509,209 @@ export const addArticleComment = (articleId, comment) => {
     }
     mockArticleComments[articleId].push(newComment)
     return { data: newComment }
+  })
+}
+
+export const fetchReadingHistory = (userId) => {
+  return delay().then(() => {
+    const history = mockReadingHistory[userId] || []
+    const sortedHistory = [...history].sort((a, b) => {
+      return new Date(b.readAt) - new Date(a.readAt)
+    })
+    return { data: sortedHistory }
+  })
+}
+
+export const fetchRecentReading = (userId) => {
+  return delay().then(() => {
+    const recent = mockRecentReading[userId] || []
+    const sortedRecent = [...recent].sort((a, b) => {
+      return new Date(b.readAt) - new Date(a.readAt)
+    })
+    return { data: sortedRecent }
+  })
+}
+
+export const fetchReadingStatistics = (userId) => {
+  return delay().then(() => {
+    const stats = mockReadingStatistics[userId] || {
+      weeklyReadCount: 0,
+      weeklyReadDuration: 0,
+      totalReadCount: 0,
+      totalReadDuration: 0,
+      dailyStats: {},
+      categoryStats: {},
+      avgReadDurationPerArticle: 0,
+      mostActiveTimeSlot: '-'
+    }
+    return { data: stats }
+  })
+}
+
+export const recordReadingProgress = ({ userId, storyId, scrollPosition, readingDuration }) => {
+  return delay().then(() => {
+    if (!mockReadingHistory[userId]) {
+      mockReadingHistory[userId] = []
+    }
+    if (!mockRecentReading[userId]) {
+      mockRecentReading[userId] = []
+    }
+    
+    const now = new Date().toISOString().replace('T', ' ').slice(0, 19)
+    
+    let detail = mockDetails[storyId] || mockHotNewsDetails[storyId]
+    if (!detail) {
+      detail = {
+        id: storyId,
+        title: '文章 ' + storyId,
+        images: [],
+        ga_prefix: ''
+      }
+    }
+    
+    const existingHistoryIndex = mockReadingHistory[userId].findIndex(item => item.id === storyId)
+    const historyItem = {
+      id: storyId,
+      title: detail.title,
+      images: detail.images || [],
+      type: detail.type || 0,
+      ga_prefix: detail.ga_prefix || '',
+      readAt: now,
+      scrollPosition: scrollPosition || 0,
+      readingDuration: readingDuration || 0
+    }
+    
+    if (existingHistoryIndex > -1) {
+      const existingItem = mockReadingHistory[userId][existingHistoryIndex]
+      historyItem.readingDuration = existingItem.readingDuration + readingDuration
+      mockReadingHistory[userId][existingHistoryIndex] = historyItem
+    } else {
+      mockReadingHistory[userId].unshift(historyItem)
+    }
+    
+    const existingRecentIndex = mockRecentReading[userId].findIndex(item => item.id === storyId)
+    const recentItem = {
+      ...historyItem,
+      readProgress: Math.min(100, Math.floor(scrollPosition / 10))
+    }
+    
+    if (existingRecentIndex > -1) {
+      mockRecentReading[userId][existingRecentIndex] = recentItem
+    } else {
+      mockRecentReading[userId].unshift(recentItem)
+      if (mockRecentReading[userId].length > 10) {
+        mockRecentReading[userId] = mockRecentReading[userId].slice(0, 10)
+      }
+    }
+    
+    const updateStatistics = (userId, duration) => {
+      if (!mockReadingStatistics[userId]) {
+        mockReadingStatistics[userId] = {
+          weeklyReadCount: 0,
+          weeklyReadDuration: 0,
+          totalReadCount: 0,
+          totalReadDuration: 0,
+          dailyStats: {},
+          categoryStats: {},
+          avgReadDurationPerArticle: 0,
+          mostActiveTimeSlot: '-'
+        }
+      }
+      
+      const today = new Date().toISOString().slice(0, 10)
+      const stats = mockReadingStatistics[userId]
+      
+      if (!stats.dailyStats[today]) {
+        stats.dailyStats[today] = { count: 0, duration: 0 }
+      }
+      stats.dailyStats[today].count++
+      stats.dailyStats[today].duration += duration
+      
+      stats.totalReadCount++
+      stats.totalReadDuration += duration
+      
+      const weekAgo = new Date()
+      weekAgo.setDate(weekAgo.getDate() - 7)
+      const weekAgoStr = weekAgo.toISOString().slice(0, 10)
+      
+      let weeklyCount = 0
+      let weeklyDuration = 0
+      Object.entries(stats.dailyStats).forEach(([date, data]) => {
+        if (date >= weekAgoStr) {
+          weeklyCount += data.count
+          weeklyDuration += data.duration
+        }
+      })
+      stats.weeklyReadCount = weeklyCount
+      stats.weeklyReadDuration = weeklyDuration
+      
+      if (stats.totalReadCount > 0) {
+        stats.avgReadDurationPerArticle = Math.floor(stats.totalReadDuration / stats.totalReadCount)
+      }
+    }
+    
+    updateStatistics(userId, readingDuration)
+    
+    return { data: { success: true, message: '阅读进度已记录' } }
+  })
+}
+
+export const batchDeleteReadingHistory = (userId, storyIds) => {
+  return delay().then(() => {
+    if (mockReadingHistory[userId]) {
+      mockReadingHistory[userId] = mockReadingHistory[userId].filter(
+        item => !storyIds.includes(item.id)
+      )
+    }
+    if (mockRecentReading[userId]) {
+      mockRecentReading[userId] = mockRecentReading[userId].filter(
+        item => !storyIds.includes(item.id)
+      )
+    }
+    return { data: { success: true, deletedCount: storyIds.length } }
+  })
+}
+
+export const batchDeleteLikes = (userId, storyIds) => {
+  return delay().then(() => {
+    if (mockUserLikedStories[userId]) {
+      mockUserLikedStories[userId] = mockUserLikedStories[userId].filter(
+        id => !storyIds.includes(id)
+      )
+    }
+    
+    storyIds.forEach(storyId => {
+      if (mockLikes[storyId]) {
+        const index = mockLikes[storyId].users.indexOf(userId)
+        if (index > -1) {
+          mockLikes[storyId].users.splice(index, 1)
+          mockLikes[storyId].count--
+        }
+      }
+    })
+    
+    return { data: { success: true, deletedCount: storyIds.length } }
+  })
+}
+
+export const batchDeleteFavorites = (userId, storyIds) => {
+  return delay().then(() => {
+    if (mockUserFavoritedStories[userId]) {
+      mockUserFavoritedStories[userId] = mockUserFavoritedStories[userId].filter(
+        id => !storyIds.includes(id)
+      )
+    }
+    
+    storyIds.forEach(storyId => {
+      if (mockFavorites[storyId]) {
+        const index = mockFavorites[storyId].users.indexOf(userId)
+        if (index > -1) {
+          mockFavorites[storyId].users.splice(index, 1)
+          mockFavorites[storyId].count--
+        }
+      }
+    })
+    
+    return { data: { success: true, deletedCount: storyIds.length } }
   })
 }

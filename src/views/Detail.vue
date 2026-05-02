@@ -85,7 +85,10 @@
   export default {
     data: function () {
       return {
-        newComment: ''
+        newComment: '',
+        readingStartTime: null,
+        scrollPosition: 0,
+        scrollListener: null
       }
     },
     computed: {
@@ -163,10 +166,79 @@
         }).then(function () {
           self.newComment = ''
         })
+      },
+      startReadingSession: function () {
+        this.readingStartTime = Date.now()
+        this.setupScrollListener()
+        this.checkAndScrollToSavedPosition()
+      },
+      endReadingSession: function () {
+        if (!this.readingStartTime) return
+        
+        var endTime = Date.now()
+        var readingDuration = Math.floor((endTime - this.readingStartTime) / 1000)
+        var currentScrollPosition = window.pageYOffset || document.documentElement.scrollTop || 0
+        
+        if (this.currentUser && readingDuration > 0) {
+          var storyId = this.$route.params.id
+          this.$store.dispatch('RECORD_READING_PROGRESS', {
+            storyId: storyId,
+            scrollPosition: currentScrollPosition,
+            readingDuration: readingDuration
+          }).catch(function (err) {
+            console.log('记录阅读进度失败:', err)
+          })
+        }
+        
+        this.readingStartTime = null
+        this.removeScrollListener()
+      },
+      setupScrollListener: function () {
+        var self = this
+        this.scrollListener = function () {
+          self.scrollPosition = window.pageYOffset || document.documentElement.scrollTop || 0
+        }
+        window.addEventListener('scroll', this.scrollListener)
+      },
+      removeScrollListener: function () {
+        if (this.scrollListener) {
+          window.removeEventListener('scroll', this.scrollListener)
+          this.scrollListener = null
+        }
+      },
+      checkAndScrollToSavedPosition: function () {
+        var storyId = this.$route.params.id
+        var savedData = localStorage.getItem('continueReading_' + storyId)
+        if (savedData) {
+          try {
+            var data = JSON.parse(savedData)
+            var scrollPosition = data.scrollPosition || 0
+            if (scrollPosition > 0) {
+              var self = this
+              setTimeout(function () {
+                window.scrollTo({
+                  top: scrollPosition,
+                  behavior: 'smooth'
+                })
+              }, 500)
+            }
+            localStorage.removeItem('continueReading_' + storyId)
+          } catch (e) {
+            console.log('解析阅读进度失败:', e)
+          }
+        }
       }
     },
     activated: function () {
       this.fetchAllData()
+      this.startReadingSession()
+    },
+    deactivated: function () {
+      this.endReadingSession()
+    },
+    beforeRouteLeave: function (to, from, next) {
+      this.endReadingSession()
+      next()
     },
     preFetch: fetchDetail
   }
