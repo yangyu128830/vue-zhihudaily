@@ -282,7 +282,7 @@ export const fetchHotNewsDetail = (id) => {
 
 export const searchNews = (keyword) => {
   return delay().then(() => {
-    const allNews = []
+    const hotNewsList = []
       .concat(mockHotNewsOverall)
       .concat(mockHotNewsTech)
       .concat(mockHotNewsEntertainment)
@@ -291,13 +291,39 @@ export const searchNews = (keyword) => {
         index === self.findIndex(n => n.id === news.id)
       )
     
+    const homeStories = []
+      .concat(mockLatest.stories || [])
+      .concat(mockLatest.top_stories || [])
+    
+    mockBeforeList.forEach(day => {
+      if (day.stories) {
+        homeStories.push(...day.stories)
+      }
+    })
+    
+    const homeNews = homeStories.map(story => ({
+      ...story,
+      category: '推荐',
+      hotScore: Math.floor(Math.random() * 50000) + 10000,
+      trend: 'up'
+    })).filter((news, index, self) => 
+      index === self.findIndex(n => n.id === news.id)
+    )
+    
+    const allNews = []
+      .concat(hotNewsList)
+      .concat(homeNews)
+      .filter((news, index, self) => 
+        index === self.findIndex(n => n.id === news.id)
+      )
+    
     const results = allNews.filter(news => 
       news.title.toLowerCase().includes(keyword.toLowerCase()) ||
-      (news.category && news.category.includes(keyword))
+      (news.category && news.category.toLowerCase().includes(keyword.toLowerCase()))
     ).filter(item => 
       !mockBlackList.includes(item.id) && 
       !mockNotInterested.includes(item.id)
-    )
+    ).sort((a, b) => b.hotScore - a.hotScore)
     
     return { data: results }
   })

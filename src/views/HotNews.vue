@@ -296,7 +296,7 @@
 <style>
   .hot-news-page {
     background-color: #f5f5f5;
-    min-height: calc(100vh - 45px);
+    min-height: calc(100vh - 56px);
     position: relative;
   }
 
@@ -306,7 +306,7 @@
     padding: 12px 16px;
     border-bottom: 1px solid #eee;
     position: sticky;
-    top: 45px;
+    top: 56px;
     z-index: 10;
   }
 
@@ -728,7 +728,7 @@
     .category-tabs {
       padding: 10px 12px;
       overflow-x: auto;
-      top: 45px;
+      top: 52px;
     }
 
     .tab-btn {

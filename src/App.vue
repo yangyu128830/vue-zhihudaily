@@ -60,6 +60,8 @@
   .view {
     max-width: 800px;
     margin: auto;
-    padding-top: 45px;
+    padding-top: 56px;
+    min-height: 100vh;
+    box-sizing: border-box;
   }
 </style>
