@@ -100,7 +100,8 @@
     font-size: 14px !important;
   }
   .font-size-1 .ranking-title,
-  .font-size-1 .post-title {
+  .font-size-1 .post-title,
+  .font-size-1 .recent-item-title {
     font-size: 14px !important;
     line-height: 1.5 !important;
   }
@@ -126,13 +127,23 @@
   .font-size-1 .author-name,
   .font-size-1 .author-bio,
   .font-size-1 .action-text,
-  .font-size-1 .action-count {
+  .font-size-1 .action-count,
+  .font-size-1 .recent-item-meta,
+  .font-size-1 .continue-btn,
+  .font-size-1 .stats-label,
+  .font-size-1 .stats-extra,
+  .font-size-1 .extra-item,
+  .font-size-1 .extra-label,
+  .font-size-1 .extra-value,
+  .font-size-1 .section-hint,
+  .font-size-1 .modal-message {
     font-size: 12px !important;
   }
   .font-size-1 .user-name {
     font-size: 18px !important;
   }
-  .font-size-1 .stat-number {
+  .font-size-1 .stat-number,
+  .font-size-1 .stats-value {
     font-size: 14px !important;
   }
 
@@ -160,7 +171,8 @@
     font-size: 16px !important;
   }
   .font-size-2 .ranking-title,
-  .font-size-2 .post-title {
+  .font-size-2 .post-title,
+  .font-size-2 .recent-item-title {
     font-size: 15px !important;
     line-height: 1.5 !important;
   }
@@ -186,13 +198,23 @@
   .font-size-2 .author-name,
   .font-size-2 .author-bio,
   .font-size-2 .action-text,
-  .font-size-2 .action-count {
+  .font-size-2 .action-count,
+  .font-size-2 .recent-item-meta,
+  .font-size-2 .continue-btn,
+  .font-size-2 .stats-label,
+  .font-size-2 .stats-extra,
+  .font-size-2 .extra-item,
+  .font-size-2 .extra-label,
+  .font-size-2 .extra-value,
+  .font-size-2 .section-hint,
+  .font-size-2 .modal-message {
     font-size: 14px !important;
   }
   .font-size-2 .user-name {
     font-size: 22px !important;
   }
-  .font-size-2 .stat-number {
+  .font-size-2 .stat-number,
+  .font-size-2 .stats-value {
     font-size: 18px !important;
   }
 
@@ -220,7 +242,8 @@
     font-size: 18px !important;
   }
   .font-size-3 .ranking-title,
-  .font-size-3 .post-title {
+  .font-size-3 .post-title,
+  .font-size-3 .recent-item-title {
     font-size: 17px !important;
     line-height: 1.6 !important;
   }
@@ -246,13 +269,23 @@
   .font-size-3 .author-name,
   .font-size-3 .author-bio,
   .font-size-3 .action-text,
-  .font-size-3 .action-count {
+  .font-size-3 .action-count,
+  .font-size-3 .recent-item-meta,
+  .font-size-3 .continue-btn,
+  .font-size-3 .stats-label,
+  .font-size-3 .stats-extra,
+  .font-size-3 .extra-item,
+  .font-size-3 .extra-label,
+  .font-size-3 .extra-value,
+  .font-size-3 .section-hint,
+  .font-size-3 .modal-message {
     font-size: 16px !important;
   }
   .font-size-3 .user-name {
     font-size: 26px !important;
   }
-  .font-size-3 .stat-number {
+  .font-size-3 .stat-number,
+  .font-size-3 .stats-value {
     font-size: 20px !important;
   }
 
@@ -280,7 +313,8 @@
     font-size: 20px !important;
   }
   .font-size-4 .ranking-title,
-  .font-size-4 .post-title {
+  .font-size-4 .post-title,
+  .font-size-4 .recent-item-title {
     font-size: 19px !important;
     line-height: 1.6 !important;
   }
@@ -306,13 +340,23 @@
   .font-size-4 .author-name,
   .font-size-4 .author-bio,
   .font-size-4 .action-text,
-  .font-size-4 .action-count {
+  .font-size-4 .action-count,
+  .font-size-4 .recent-item-meta,
+  .font-size-4 .continue-btn,
+  .font-size-4 .stats-label,
+  .font-size-4 .stats-extra,
+  .font-size-4 .extra-item,
+  .font-size-4 .extra-label,
+  .font-size-4 .extra-value,
+  .font-size-4 .section-hint,
+  .font-size-4 .modal-message {
     font-size: 18px !important;
   }
   .font-size-4 .user-name {
     font-size: 30px !important;
   }
-  .font-size-4 .stat-number {
+  .font-size-4 .stat-number,
+  .font-size-4 .stats-value {
     font-size: 22px !important;
   }
 
@@ -527,6 +571,132 @@
     background-color: #2a2a2a;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     color: #808080;
+  }
+
+  /* 个人中心新增元素 - 最近阅读 */
+  .theme-dark .recent-reading-section {
+    background-color: #2a2a2a;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+  .theme-dark .recent-reading-item {
+    background-color: #3a3a3a;
+  }
+  .theme-dark .recent-reading-item:hover {
+    background-color: #404040;
+    box-shadow: 0 2px 8px rgba(0, 168, 232, 0.15);
+  }
+  .theme-dark .placeholder-cover {
+    background-color: #4a4a4a;
+  }
+  .theme-dark .recent-item-title {
+    color: #e0e0e0;
+  }
+  .theme-dark .recent-item-meta {
+    color: #808080;
+  }
+  .theme-dark .continue-btn {
+    color: #00a8e8;
+  }
+  .theme-dark .progress-overlay {
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+
+  /* 个人中心新增元素 - 阅读统计 */
+  .theme-dark .reading-stats-section {
+    background-color: #2a2a2a;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+  .theme-dark .stats-card {
+    background: linear-gradient(135deg, #3a3a3a 0%, #353535 100%);
+    border-color: #4a4a4a;
+  }
+  .theme-dark .stats-value {
+    color: #e0e0e0;
+  }
+  .theme-dark .stats-label {
+    color: #a0a0a0;
+  }
+  .theme-dark .stats-extra {
+    border-top-color: #3a3a3a;
+  }
+  .theme-dark .extra-item {
+    color: #a0a0a0;
+  }
+  .theme-dark .extra-label {
+    color: #808080;
+  }
+  .theme-dark .extra-value {
+    color: #e0e0e0;
+  }
+
+  /* 个人中心新增元素 - 批量操作 */
+  .theme-dark .list-action-bar {
+    background-color: transparent;
+  }
+  .theme-dark .batch-btn {
+    background-color: #3a3a3a;
+    color: #a0a0a0;
+  }
+  .theme-dark .batch-btn:hover {
+    background-color: #4a4a4a;
+  }
+  .theme-dark .batch-btn.active {
+    background-color: #00a8e8;
+    color: #fff;
+  }
+  .theme-dark .select-all-btn {
+    background-color: #3a3a3a;
+    color: #a0a0a0;
+  }
+  .theme-dark .select-all-btn:hover {
+    background-color: #4a4a4a;
+  }
+  .theme-dark .select-all-btn.allSelected {
+    background-color: #00a8e8;
+    color: #fff;
+  }
+  .theme-dark .delete-btn {
+    background-color: #4a2a2a;
+    color: #ff6b6b;
+  }
+  .theme-dark .delete-btn:hover:not(:disabled) {
+    background-color: #5a3030;
+  }
+  .theme-dark .selection-checkbox {
+    border-color: #5a5a5a;
+    background-color: #2a2a2a;
+  }
+  .theme-dark .selection-checkbox:hover {
+    border-color: #00a8e8;
+  }
+  .theme-dark .selection-checkbox.selected {
+    background-color: #00a8e8;
+    border-color: #00a8e8;
+  }
+  .theme-dark .post-card.with-selection {
+    border-color: #3a3a3a;
+  }
+  .theme-dark .read-duration {
+    color: #00a8e8;
+  }
+
+  /* 删除确认弹窗补充 */
+  .theme-dark .modal-message {
+    color: #a0a0a0;
+  }
+  .theme-dark .cancel-btn {
+    background-color: #3a3a3a;
+    color: #a0a0a0;
+  }
+  .theme-dark .cancel-btn:hover {
+    background-color: #4a4a4a;
+  }
+  .theme-dark .confirm-btn {
+    background-color: #d32f2f;
+    color: #fff;
+  }
+  .theme-dark .confirm-btn:hover {
+    background-color: #f44336;
   }
 
   /* 用户资料页面 */
@@ -802,6 +972,132 @@
     background-color: #f8fcf2;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     color: #888;
+  }
+
+  /* 个人中心新增元素 - 最近阅读 */
+  .theme-eye .recent-reading-section {
+    background-color: #f8fcf2;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+  .theme-eye .recent-reading-item {
+    background-color: #f2f9e8;
+  }
+  .theme-eye .recent-reading-item:hover {
+    background-color: #e8f5e0;
+    box-shadow: 0 2px 8px rgba(139, 195, 74, 0.15);
+  }
+  .theme-eye .placeholder-cover {
+    background-color: #e0ecc8;
+  }
+  .theme-eye .recent-item-title {
+    color: #4a4a4a;
+  }
+  .theme-eye .recent-item-meta {
+    color: #888;
+  }
+  .theme-eye .continue-btn {
+    color: #689f38;
+  }
+  .theme-eye .progress-overlay {
+    background-color: rgba(255, 255, 255, 0.4);
+  }
+
+  /* 个人中心新增元素 - 阅读统计 */
+  .theme-eye .reading-stats-section {
+    background-color: #f8fcf2;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+  .theme-eye .stats-card {
+    background: linear-gradient(135deg, #f8fcf2 0%, #f2f9e8 100%);
+    border-color: #e0ecc8;
+  }
+  .theme-eye .stats-value {
+    color: #33691e;
+  }
+  .theme-eye .stats-label {
+    color: #666;
+  }
+  .theme-eye .stats-extra {
+    border-top-color: #e0ecc8;
+  }
+  .theme-eye .extra-item {
+    color: #666;
+  }
+  .theme-eye .extra-label {
+    color: #888;
+  }
+  .theme-eye .extra-value {
+    color: #33691e;
+  }
+
+  /* 个人中心新增元素 - 批量操作 */
+  .theme-eye .list-action-bar {
+    background-color: transparent;
+  }
+  .theme-eye .batch-btn {
+    background-color: #e8f5e0;
+    color: #666;
+  }
+  .theme-eye .batch-btn:hover {
+    background-color: #c8e0b0;
+  }
+  .theme-eye .batch-btn.active {
+    background-color: #8bc34a;
+    color: #fff;
+  }
+  .theme-eye .select-all-btn {
+    background-color: #e8f5e0;
+    color: #666;
+  }
+  .theme-eye .select-all-btn:hover {
+    background-color: #c8e0b0;
+  }
+  .theme-eye .select-all-btn.allSelected {
+    background-color: #8bc34a;
+    color: #fff;
+  }
+  .theme-eye .delete-btn {
+    background-color: #fff3e0;
+    color: #e65100;
+  }
+  .theme-eye .delete-btn:hover:not(:disabled) {
+    background-color: #ffe0b2;
+  }
+  .theme-eye .selection-checkbox {
+    border-color: #c8e0b0;
+    background-color: #f8fcf2;
+  }
+  .theme-eye .selection-checkbox:hover {
+    border-color: #8bc34a;
+  }
+  .theme-eye .selection-checkbox.selected {
+    background-color: #8bc34a;
+    border-color: #8bc34a;
+  }
+  .theme-eye .post-card.with-selection {
+    border-color: #e0ecc8;
+  }
+  .theme-eye .read-duration {
+    color: #689f38;
+  }
+
+  /* 删除确认弹窗补充 */
+  .theme-eye .modal-message {
+    color: #666;
+  }
+  .theme-eye .cancel-btn {
+    background-color: #e8f5e0;
+    color: #666;
+  }
+  .theme-eye .cancel-btn:hover {
+    background-color: #c8e0b0;
+  }
+  .theme-eye .confirm-btn {
+    background-color: #e65100;
+    color: #fff;
+  }
+  .theme-eye .confirm-btn:hover {
+    background-color: #f57c00;
   }
 
   /* 用户资料页面 */

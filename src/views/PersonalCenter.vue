@@ -568,8 +568,8 @@
   }
 
   .recent-reading-item:hover {
-    background-color: #f0f7ff;
-    box-shadow: 0 2px 8px rgba(0, 157, 215, 0.1);
+    background-color: #f5f5f5;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   }
 
   .recent-item-cover {
@@ -664,9 +664,9 @@
     align-items: center;
     gap: 10px;
     padding: 14px;
-    background: linear-gradient(135deg, #f8faff 0%, #f0f7ff 100%);
+    background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
     border-radius: 10px;
-    border: 1px solid #e8f4ff;
+    border: 1px solid #f0f0f0;
   }
 
   .stats-icon {
