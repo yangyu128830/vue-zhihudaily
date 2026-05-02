@@ -33,7 +33,13 @@ const store = new Vuex.Store({
     },
     readingTheme: 'light',
     fontSizeLevel: 2,
-    readingSettingsPanelVisible: false
+    readingSettingsPanelVisible: false,
+    premiumAuthors: [],
+    hotTopics: [],
+    topicArticles: [],
+    activeTopic: null,
+    showMessageModal: false,
+    messageTargetUser: null
   },
   actions: {
 
@@ -253,6 +259,93 @@ const store = new Vuex.Store({
       if (savedFontSize) {
         commit('SET_FONT_SIZE_LEVEL', parseInt(savedFontSize))
       }
+    },
+
+    FETCH_PREMIUM_AUTHORS ({ commit, state }) {
+      return api.fetchPremiumAuthors()
+        .then(({data}) => {
+          commit('SET_PREMIUM_AUTHORS', data)
+        })
+    },
+
+    TOGGLE_FOLLOW ({ commit, state }, authorId) {
+      if (!state.currentUser) {
+        return Promise.reject('请先登录')
+      }
+      return api.toggleFollow(authorId, state.currentUser.id)
+        .then(({data}) => {
+          commit('UPDATE_AUTHOR_FOLLOW_STATUS', { authorId, following: data.following })
+        })
+    },
+
+    SEND_PRIVATE_MESSAGE ({ commit, state }, { toUserId, content }) {
+      if (!state.currentUser) {
+        return Promise.reject('请先登录')
+      }
+      return api.sendPrivateMessage(toUserId, state.currentUser.id, content)
+    },
+
+    FETCH_HOT_TOPICS ({ commit, state }) {
+      return api.fetchHotTopics()
+        .then(({data}) => {
+          commit('SET_HOT_TOPICS', data)
+        })
+    },
+
+    TOGGLE_TOPIC_SUBSCRIPTION ({ commit, state }, topicId) {
+      if (!state.currentUser) {
+        return Promise.reject('请先登录')
+      }
+      return api.toggleTopicSubscription(topicId, state.currentUser.id)
+        .then(({data}) => {
+          commit('UPDATE_TOPIC_SUBSCRIPTION_STATUS', { topicId, subscribed: data.subscribed })
+        })
+    },
+
+    FETCH_TOPIC_ARTICLES ({ commit, state }, topicId) {
+      return api.fetchTopicArticles(topicId)
+        .then(({data}) => {
+          commit('SET_TOPIC_ARTICLES', { topicId, articles: data })
+        })
+    },
+
+    TOGGLE_ARTICLE_LIKE ({ commit, state }, articleId) {
+      if (!state.currentUser) {
+        return Promise.reject('请先登录')
+      }
+      return api.toggleArticleLike(articleId, state.currentUser.id)
+        .then(({data}) => {
+          commit('UPDATE_ARTICLE_LIKE_STATUS', { articleId, liked: data.liked, count: data.count })
+        })
+    },
+
+    ADD_ARTICLE_COMMENT ({ commit, state }, { articleId, content }) {
+      if (!state.currentUser) {
+        return Promise.reject('请先登录')
+      }
+      const comment = {
+        userId: state.currentUser.id,
+        userName: state.currentUser.name,
+        userAvatar: state.currentUser.avatar,
+        content: content,
+        time: new Date().toLocaleString()
+      }
+      return api.addArticleComment(articleId, comment)
+        .then(({data}) => {
+          commit('ADD_ARTICLE_COMMENT', { articleId, comment: data })
+        })
+    },
+
+    SET_ACTIVE_TOPIC ({ commit, state }, topicId) {
+      commit('SET_ACTIVE_TOPIC', topicId)
+    },
+
+    SHOW_MESSAGE_MODAL ({ commit, state }, user) {
+      commit('SET_MESSAGE_MODAL', { show: true, targetUser: user })
+    },
+
+    HIDE_MESSAGE_MODAL ({ commit, state }) {
+      commit('SET_MESSAGE_MODAL', { show: false, targetUser: null })
     }
   },
   mutations: {
@@ -374,6 +467,59 @@ const store = new Vuex.Store({
     SET_FONT_SIZE_LEVEL (state, level) {
       state.fontSizeLevel = level
       localStorage.setItem('fontSizeLevel', level.toString())
+    },
+
+    SET_PREMIUM_AUTHORS (state, data) {
+      state.premiumAuthors = data
+    },
+
+    UPDATE_AUTHOR_FOLLOW_STATUS (state, { authorId, following }) {
+      const author = state.premiumAuthors.find(a => a.id === authorId)
+      if (author) {
+        author.isFollowing = following
+      }
+    },
+
+    SET_HOT_TOPICS (state, data) {
+      state.hotTopics = data
+    },
+
+    UPDATE_TOPIC_SUBSCRIPTION_STATUS (state, { topicId, subscribed }) {
+      const topic = state.hotTopics.find(t => t.id === topicId)
+      if (topic) {
+        topic.isSubscribed = subscribed
+      }
+    },
+
+    SET_TOPIC_ARTICLES (state, { topicId, articles }) {
+      state.topicArticles = articles
+    },
+
+    UPDATE_ARTICLE_LIKE_STATUS (state, { articleId, liked, count }) {
+      const article = state.topicArticles.find(a => a.id === articleId)
+      if (article) {
+        article.isLiked = liked
+        article.currentLikes = count
+      }
+    },
+
+    ADD_ARTICLE_COMMENT (state, { articleId, comment }) {
+      const article = state.topicArticles.find(a => a.id === articleId)
+      if (article) {
+        if (!article.comments) {
+          article.comments = []
+        }
+        article.comments.push(comment)
+      }
+    },
+
+    SET_ACTIVE_TOPIC (state, topicId) {
+      state.activeTopic = topicId
+    },
+
+    SET_MESSAGE_MODAL (state, { show, targetUser }) {
+      state.showMessageModal = show
+      state.messageTargetUser = targetUser
     }
   }
 })
