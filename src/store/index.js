@@ -18,7 +18,19 @@ const store = new Vuex.Store({
     userLikedStories: [],
     userFavoritedStories: [],
     isLiked: false,
-    isFavorited: false
+    isFavorited: false,
+    hotNews: [],
+    hotNewsCategory: 'all',
+    searchKeyword: '',
+    searchResults: [],
+    blackList: [],
+    notInterestedList: [],
+    rightClickMenu: {
+      visible: false,
+      x: 0,
+      y: 0,
+      news: null
+    }
   },
   actions: {
 
@@ -153,6 +165,68 @@ const store = new Vuex.Store({
         .then(({data}) => {
           commit('SET_USER_FAVORITED_STORIES', data)
         })
+    },
+
+    FETCH_HOT_NEWS ({ commit, state }, category) {
+      const cat = category || state.hotNewsCategory
+      return api.fetchHotNews(cat)
+        .then(({data}) => {
+          commit('SET_HOT_NEWS', data)
+          commit('SET_HOT_NEWS_CATEGORY', cat)
+        })
+    },
+
+    FETCH_HOT_NEWS_DETAIL ({ commit, state }, id) {
+      return api.fetchHotNewsDetail(id)
+        .then(({data}) => {
+          commit('SET_DETAIL', data)
+        })
+    },
+
+    SET_SEARCH_KEYWORD ({ commit, state }, keyword) {
+      commit('SET_SEARCH_KEYWORD', keyword)
+      if (keyword.trim()) {
+        return api.searchNews(keyword)
+          .then(({data}) => {
+            commit('SET_SEARCH_RESULTS', data)
+          })
+      }
+    },
+
+    SEARCH_NEWS ({ commit, state }, keyword) {
+      return api.searchNews(keyword)
+        .then(({data}) => {
+          commit('SET_SEARCH_RESULTS', data)
+          commit('SET_SEARCH_KEYWORD', keyword)
+        })
+    },
+
+    ADD_TO_BLACK_LIST ({ commit, state }, newsId) {
+      return api.addToBlackList(newsId)
+        .then(({data}) => {
+          commit('SET_BLACK_LIST', data.blackList)
+          commit('REMOVE_NEWS_FROM_LIST', newsId)
+        })
+    },
+
+    ADD_TO_NOT_INTERESTED ({ commit, state }, newsId) {
+      return api.addToNotInterested(newsId)
+        .then(({data}) => {
+          commit('SET_NOT_INTERESTED_LIST', data.notInterested)
+          commit('REMOVE_NEWS_FROM_LIST', newsId)
+        })
+    },
+
+    REPORT_NEWS ({ commit, state }, { newsId, reason }) {
+      return api.reportNews(newsId, reason)
+    },
+
+    SHOW_RIGHT_CLICK_MENU ({ commit, state }, { x, y, news }) {
+      commit('SET_RIGHT_CLICK_MENU', { visible: true, x, y, news })
+    },
+
+    HIDE_RIGHT_CLICK_MENU ({ commit, state }) {
+      commit('SET_RIGHT_CLICK_MENU', { visible: false, x: 0, y: 0, news: null })
     }
   },
   mutations: {
@@ -227,6 +301,39 @@ const store = new Vuex.Store({
       state.comments = []
       state.isLiked = false
       state.isFavorited = false
+    },
+
+    SET_HOT_NEWS (state, data) {
+      state.hotNews = data
+    },
+
+    SET_HOT_NEWS_CATEGORY (state, category) {
+      state.hotNewsCategory = category
+    },
+
+    SET_SEARCH_KEYWORD (state, keyword) {
+      state.searchKeyword = keyword
+    },
+
+    SET_SEARCH_RESULTS (state, results) {
+      state.searchResults = results
+    },
+
+    SET_BLACK_LIST (state, list) {
+      state.blackList = list
+    },
+
+    SET_NOT_INTERESTED_LIST (state, list) {
+      state.notInterestedList = list
+    },
+
+    SET_RIGHT_CLICK_MENU (state, menu) {
+      state.rightClickMenu = menu
+    },
+
+    REMOVE_NEWS_FROM_LIST (state, newsId) {
+      state.hotNews = state.hotNews.filter(item => item.id !== newsId)
+      state.searchResults = state.searchResults.filter(item => item.id !== newsId)
     }
   }
 })

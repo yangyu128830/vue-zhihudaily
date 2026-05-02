@@ -8,9 +8,25 @@
         知乎日报
       </router-link>
       
+      <div class="search-box">
+        <input 
+          type="text" 
+          class="search-input" 
+          placeholder="搜索新闻..." 
+          v-model="searchKeyword"
+          @keyup.enter="handleSearch"
+        />
+        <button class="search-btn" @click="handleSearch">
+          🔍
+        </button>
+      </div>
+      
       <div class="nav-menu">
         <router-link to="/" class="nav-item" :class="{ active: isHomePage }">
           首页
+        </router-link>
+        <router-link to="/hot" class="nav-item" :class="{ active: isHotPage }">
+          今日热点
         </router-link>
         <router-link to="/personal" class="nav-item" :class="{ active: isPersonalPage }">
           个人中心
@@ -38,6 +54,11 @@
   }
 
   export default {
+    data: function () {
+      return {
+        searchKeyword: ''
+      }
+    },
     computed: {
       currentUser: function () {
         return this.$store.state.currentUser
@@ -45,8 +66,20 @@
       isHomePage: function () {
         return this.$route.path === '/' || this.$route.path === '/daily/'
       },
+      isHotPage: function () {
+        return this.$route.path === '/hot' || this.$route.path === '/daily/hot'
+      },
       isPersonalPage: function () {
         return this.$route.path === '/personal' || this.$route.path === '/daily/personal'
+      }
+    },
+    methods: {
+      handleSearch: function () {
+        if (this.searchKeyword.trim()) {
+          this.$store.dispatch('SET_SEARCH_KEYWORD', this.searchKeyword.trim())
+          this.$router.push({ path: '/hot', query: { q: this.searchKeyword.trim() } })
+          this.searchKeyword = ''
+        }
       }
     },
     beforeMount: function () {
@@ -92,10 +125,41 @@
     font-weight: bold;
     text-decoration: none;
   }
+  .search-box {
+    display: flex;
+    align-items: center;
+    margin-left: 20px;
+  }
+  .search-input {
+    width: 200px;
+    height: 32px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 16px 0 0 16px;
+    font-size: 14px;
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.9);
+  }
+  .search-input:focus {
+    background-color: #fff;
+  }
+  .search-btn {
+    height: 32px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 0 16px 16px 0;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 14px;
+  }
+  .search-btn:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+  }
   .nav-menu {
     display: flex;
     align-items: center;
-    flex: 1;
     margin-left: 20px;
   }
   .nav-item {
@@ -170,6 +234,9 @@
   }
 
   @media (max-width: 800px) {
+    .search-box {
+      display: none;
+    }
     .nav-menu {
       display: none;
     }

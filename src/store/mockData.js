@@ -558,3 +558,424 @@ export const mockUserPosts = userPosts
 export const mockUserLikedStories = userLikedStories
 
 export const mockUserFavoritedStories = userFavoritedStories
+
+const hotNewsOverall = [
+  {
+    id: 9800001,
+    title: '2026年最值得关注的十大前端技术趋势',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=frontend%20technology%20trends%202026%20modern%20web%20development&image_size=square'],
+    type: 0,
+    hotScore: 98560,
+    category: '技术',
+    trend: 'up'
+  },
+  {
+    id: 9800002,
+    title: 'AI大模型爆发式增长，程序员该如何应对？',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ai%20large%20model%20programmer%20future%20technology&image_size=square'],
+    type: 0,
+    hotScore: 87430,
+    category: '技术',
+    trend: 'up'
+  },
+  {
+    id: 9800003,
+    title: '某知名歌手突然宣布结婚，粉丝们炸锅了',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=celebrity%20wedding%20announcement%20entertainment%20news&image_size=square'],
+    type: 0,
+    hotScore: 156780,
+    category: '娱乐',
+    trend: 'hot'
+  },
+  {
+    id: 9800004,
+    title: '国内首个元宇宙城市正式开放体验',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=metaverse%20city%20virtual%20world%20futuristic&image_size=square'],
+    type: 0,
+    hotScore: 76540,
+    category: '技术',
+    trend: 'up'
+  },
+  {
+    id: 9800005,
+    title: '年度热门综艺节目收视率破纪录',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tv%20variety%20show%20entertainment%20popular&image_size=square'],
+    type: 0,
+    hotScore: 98760,
+    category: '娱乐',
+    trend: 'hot'
+  },
+  {
+    id: 9800006,
+    title: '新能源汽车销量创历史新高',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=electric%20vehicle%20sales%20record%20new%20energy&image_size=square'],
+    type: 0,
+    hotScore: 65430,
+    category: '社会',
+    trend: 'up'
+  },
+  {
+    id: 9800007,
+    title: '教育部发布新政策，影响千万学生',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=education%20policy%20students%20school%20news&image_size=square'],
+    type: 0,
+    hotScore: 134560,
+    category: '社会',
+    trend: 'hot'
+  },
+  {
+    id: 9800008,
+    title: 'Vue 4.0 正式发布，带来革命性更新',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=vue%204%20framework%20release%20programming%20code&image_size=square'],
+    type: 0,
+    hotScore: 112340,
+    category: '技术',
+    trend: 'hot'
+  },
+  {
+    id: 9800009,
+    title: '某顶流明星涉嫌违法被调查',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=celebrity%20controversy%20entertainment%20scandal%20news&image_size=square'],
+    type: 0,
+    hotScore: 234560,
+    category: '娱乐',
+    trend: 'hot'
+  },
+  {
+    id: 9800010,
+    title: '全球首个6G试验网成功测试',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=6g%20technology%20network%20test%20future%20communication&image_size=square'],
+    type: 0,
+    hotScore: 89650,
+    category: '技术',
+    trend: 'up'
+  }
+]
+
+const hotNewsTech = [
+  {
+    id: 9800001,
+    title: '2026年最值得关注的十大前端技术趋势',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=frontend%20technology%20trends%202026%20modern%20web%20development&image_size=square'],
+    type: 0,
+    hotScore: 98560,
+    category: '技术',
+    trend: 'up'
+  },
+  {
+    id: 9800002,
+    title: 'AI大模型爆发式增长，程序员该如何应对？',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ai%20large%20model%20programmer%20future%20technology&image_size=square'],
+    type: 0,
+    hotScore: 87430,
+    category: '技术',
+    trend: 'up'
+  },
+  {
+    id: 9800004,
+    title: '国内首个元宇宙城市正式开放体验',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=metaverse%20city%20virtual%20world%20futuristic&image_size=square'],
+    type: 0,
+    hotScore: 76540,
+    category: '技术',
+    trend: 'up'
+  },
+  {
+    id: 9800008,
+    title: 'Vue 4.0 正式发布，带来革命性更新',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=vue%204%20framework%20release%20programming%20code&image_size=square'],
+    type: 0,
+    hotScore: 112340,
+    category: '技术',
+    trend: 'hot'
+  },
+  {
+    id: 9800010,
+    title: '全球首个6G试验网成功测试',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=6g%20technology%20network%20test%20future%20communication&image_size=square'],
+    type: 0,
+    hotScore: 89650,
+    category: '技术',
+    trend: 'up'
+  },
+  {
+    id: 9800011,
+    title: 'WebAssembly 性能突破，接近原生代码',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=webassembly%20code%20performance%20optimization&image_size=square'],
+    type: 0,
+    hotScore: 54320,
+    category: '技术',
+    trend: 'up'
+  },
+  {
+    id: 9800012,
+    title: '新一代浏览器支持AI原生功能',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=browser%20ai%20feature%20modern%20web%20chrome&image_size=square'],
+    type: 0,
+    hotScore: 67890,
+    category: '技术',
+    trend: 'up'
+  },
+  {
+    id: 9800013,
+    title: '量子计算机取得重大突破',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=quantum%20computer%20technology%20breakthrough%20science&image_size=square'],
+    type: 0,
+    hotScore: 78900,
+    category: '技术',
+    trend: 'up'
+  },
+  {
+    id: 9800014,
+    title: 'React Server Components 成为默认选项',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=react%20server%20components%20frontend%20framework&image_size=square'],
+    type: 0,
+    hotScore: 45670,
+    category: '技术',
+    trend: 'up'
+  },
+  {
+    id: 9800015,
+    title: '低代码平台市场规模突破万亿',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=low%20code%20platform%20development%20market&image_size=square'],
+    type: 0,
+    hotScore: 34560,
+    category: '技术',
+    trend: 'up'
+  }
+]
+
+const hotNewsEntertainment = [
+  {
+    id: 9800003,
+    title: '某知名歌手突然宣布结婚，粉丝们炸锅了',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=celebrity%20wedding%20announcement%20entertainment%20news&image_size=square'],
+    type: 0,
+    hotScore: 156780,
+    category: '娱乐',
+    trend: 'hot'
+  },
+  {
+    id: 9800005,
+    title: '年度热门综艺节目收视率破纪录',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tv%20variety%20show%20entertainment%20popular&image_size=square'],
+    type: 0,
+    hotScore: 98760,
+    category: '娱乐',
+    trend: 'hot'
+  },
+  {
+    id: 9800009,
+    title: '某顶流明星涉嫌违法被调查',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=celebrity%20controversy%20entertainment%20scandal%20news&image_size=square'],
+    type: 0,
+    hotScore: 234560,
+    category: '娱乐',
+    trend: 'hot'
+  },
+  {
+    id: 9800016,
+    title: '年度大片票房突破50亿',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=movie%20box%20office%20record%20cinema%20entertainment&image_size=square'],
+    type: 0,
+    hotScore: 178900,
+    category: '娱乐',
+    trend: 'hot'
+  },
+  {
+    id: 9800017,
+    title: '选秀节目总决赛收视率创新高',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=talent%20show%20final%20entertainment%20tv%20program&image_size=square'],
+    type: 0,
+    hotScore: 134500,
+    category: '娱乐',
+    trend: 'up'
+  },
+  {
+    id: 9800018,
+    title: '知名导演新片定档暑期档',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=film%20director%20new%20movie%20summer%20release&image_size=square'],
+    type: 0,
+    hotScore: 87650,
+    category: '娱乐',
+    trend: 'up'
+  },
+  {
+    id: 9800019,
+    title: '某女团成员单飞发展引关注',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=girl%20group%20solo%20career%20entertainment%20idol&image_size=square'],
+    type: 0,
+    hotScore: 76540,
+    category: '娱乐',
+    trend: 'up'
+  },
+  {
+    id: 9800020,
+    title: '音乐节门票秒售罄',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20festival%20concert%20tickets%20sold%20out&image_size=square'],
+    type: 0,
+    hotScore: 65430,
+    category: '娱乐',
+    trend: 'up'
+  },
+  {
+    id: 9800021,
+    title: '某男演员恋情曝光',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=actor%20romance%20exposed%20entertainment%20news&image_size=square'],
+    type: 0,
+    hotScore: 54320,
+    category: '娱乐',
+    trend: 'up'
+  },
+  {
+    id: 9800022,
+    title: '年度音乐盛典获奖名单公布',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20awards%20ceremony%20entertainment%20event&image_size=square'],
+    type: 0,
+    hotScore: 43210,
+    category: '娱乐',
+    trend: 'up'
+  }
+]
+
+const hotNewsSociety = [
+  {
+    id: 9800006,
+    title: '新能源汽车销量创历史新高',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=electric%20vehicle%20sales%20record%20new%20energy&image_size=square'],
+    type: 0,
+    hotScore: 65430,
+    category: '社会',
+    trend: 'up'
+  },
+  {
+    id: 9800007,
+    title: '教育部发布新政策，影响千万学生',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=education%20policy%20students%20school%20news&image_size=square'],
+    type: 0,
+    hotScore: 134560,
+    category: '社会',
+    trend: 'hot'
+  },
+  {
+    id: 9800023,
+    title: '全国多地迎来高温天气',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=hot%20weather%20temperature%20summer%20heat&image_size=square'],
+    type: 0,
+    hotScore: 87650,
+    category: '社会',
+    trend: 'up'
+  },
+  {
+    id: 9800024,
+    title: '医保政策迎来重大调整',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=health%20insurance%20policy%20medical%20reform&image_size=square'],
+    type: 0,
+    hotScore: 123450,
+    category: '社会',
+    trend: 'hot'
+  },
+  {
+    id: 9800025,
+    title: '春运火车票开售，购票指南来了',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=train%20tickets%20spring%20festival%20travel%20rush&image_size=square'],
+    type: 0,
+    hotScore: 98760,
+    category: '社会',
+    trend: 'up'
+  },
+  {
+    id: 9800026,
+    title: '养老保障体系进一步完善',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pension%20security%20retirement%20elderly%20care&image_size=square'],
+    type: 0,
+    hotScore: 76540,
+    category: '社会',
+    trend: 'up'
+  },
+  {
+    id: 9800027,
+    title: '城市垃圾分类全面推行',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=garbage%20sorting%20recycling%20environment%20protection&image_size=square'],
+    type: 0,
+    hotScore: 65430,
+    category: '社会',
+    trend: 'up'
+  },
+  {
+    id: 9800028,
+    title: '房价调控政策持续发力',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=housing%20market%20regulation%20real%20estate%20policy&image_size=square'],
+    type: 0,
+    hotScore: 54320,
+    category: '社会',
+    trend: 'up'
+  },
+  {
+    id: 9800029,
+    title: '就业市场持续回暖',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=job%20market%20employment%20career%20opportunities&image_size=square'],
+    type: 0,
+    hotScore: 43210,
+    category: '社会',
+    trend: 'up'
+  },
+  {
+    id: 9800030,
+    title: '交通安全整治行动展开',
+    images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traffic%20safety%20regulation%20law%20enforcement&image_size=square'],
+    type: 0,
+    hotScore: 32100,
+    category: '社会',
+    trend: 'up'
+  }
+]
+
+const hotNewsAll = hotNewsOverall
+  .concat(hotNewsTech.slice(3))
+  .concat(hotNewsEntertainment.slice(3))
+  .concat(hotNewsSociety.slice(2))
+  .filter((news, index, self) => 
+    index === self.findIndex(n => n.id === news.id)
+  )
+  .sort((a, b) => b.hotScore - a.hotScore)
+
+const hotNewsDetails = {}
+hotNewsAll.forEach(news => {
+  hotNewsDetails[news.id] = {
+    body: `
+<div class="content">
+  <h2>${news.title}</h2>
+  <p>这是一篇关于${news.category}领域的热门新闻。随着社会的发展和科技的进步，各种热点话题不断涌现，吸引着人们的关注。</p>
+  
+  <h3>新闻背景</h3>
+  <p>在当今信息爆炸的时代，新闻传播速度越来越快。一条热点新闻可能在短短几小时内就传遍全国甚至全球。社交媒体的普及使得信息传播更加迅速，也让热点话题的发酵更加迅猛。</p>
+  
+  <h3>社会影响</h3>
+  <p>热点新闻往往会引发广泛的社会讨论。无论是技术突破、娱乐八卦还是社会事件，都会吸引大量网民的关注和参与。这些讨论有时会形成舆论压力，推动事件的发展和解决。</p>
+  
+  <blockquote>新闻是时代的记录者，热点是社会的晴雨表。</blockquote>
+</div>`,
+    image_source: `${news.category}新闻报道`,
+    title: news.title,
+    image: news.images[0],
+    share_url: `http://daily.zhihu.com/story/${news.id}`,
+    js: [],
+    ga_prefix: '0502',
+    images: news.images,
+    type: 0,
+    id: news.id,
+    css: []
+  }
+})
+
+const mockBlackList = []
+const mockNotInterested = []
+
+export const mockHotNewsOverall = hotNewsOverall
+export const mockHotNewsTech = hotNewsTech
+export const mockHotNewsEntertainment = hotNewsEntertainment
+export const mockHotNewsSociety = hotNewsSociety
+export const mockHotNewsDetails = hotNewsDetails
+export const mockBlackList = mockBlackList
+export const mockNotInterested = mockNotInterested
