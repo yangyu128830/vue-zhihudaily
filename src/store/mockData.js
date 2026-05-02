@@ -969,13 +969,13 @@ hotNewsAll.forEach(news => {
   }
 })
 
-const mockBlackList = []
-const mockNotInterested = []
+const blackListData = []
+const notInterestedData = []
 
 export const mockHotNewsOverall = hotNewsOverall
 export const mockHotNewsTech = hotNewsTech
 export const mockHotNewsEntertainment = hotNewsEntertainment
 export const mockHotNewsSociety = hotNewsSociety
 export const mockHotNewsDetails = hotNewsDetails
-export const mockBlackList = mockBlackList
-export const mockNotInterested = mockNotInterested
+export const mockBlackList = blackListData
+export const mockNotInterested = notInterestedData
