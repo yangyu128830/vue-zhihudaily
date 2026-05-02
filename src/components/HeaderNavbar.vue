@@ -39,6 +39,11 @@
           </button>
         </div>
         
+        <div class="reading-settings-btn" @click="openReadingSettings">
+          <span class="settings-icon">📖</span>
+          <span class="settings-label">阅读设置</span>
+        </div>
+        
         <div class="user-area">
           <div class="user-info" v-if="currentUser">
             <router-link to="/personal" class="user-link">
@@ -99,6 +104,9 @@
         if (keyword && this.$route.path !== '/hot' && this.$route.path !== '/daily/hot') {
           this.$router.push({ path: '/hot', query: { q: keyword } })
         }
+      },
+      openReadingSettings: function () {
+        this.$store.dispatch('SHOW_READING_SETTINGS')
       }
     },
     beforeMount: function () {
@@ -196,6 +204,28 @@
   }
   .search-btn:hover {
     background-color: rgba(255, 255, 255, 0.35);
+  }
+  .reading-settings-btn {
+    display: flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 18px;
+    background-color: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-left: 16px;
+  }
+  .reading-settings-btn:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+  .settings-icon {
+    font-size: 16px;
+    margin-right: 6px;
+  }
+  .settings-label {
+    font-size: 14px;
+    color: #fff;
+    white-space: nowrap;
   }
   .nav-menu {
     display: flex;
