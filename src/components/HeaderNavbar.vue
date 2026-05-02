@@ -86,21 +86,17 @@
         if (this.searchTimer) {
           clearTimeout(this.searchTimer)
         }
-        if (this.searchKeyword.trim()) {
-          this.searchTimer = setTimeout(() => {
-            this.performSearch()
-          }, 300)
-        }
+        this.searchTimer = setTimeout(() => {
+          this.performSearch()
+        }, 300)
       },
       handleSearch: function () {
-        if (this.searchKeyword.trim()) {
-          this.performSearch()
-        }
+        this.performSearch()
       },
       performSearch: function () {
         const keyword = this.searchKeyword.trim()
-        if (keyword) {
-          this.$store.dispatch('SET_SEARCH_KEYWORD', keyword)
+        this.$store.dispatch('SET_SEARCH_KEYWORD', keyword)
+        if (keyword && this.$route.path !== '/hot' && this.$route.path !== '/daily/hot') {
           this.$router.push({ path: '/hot', query: { q: keyword } })
         }
       }
