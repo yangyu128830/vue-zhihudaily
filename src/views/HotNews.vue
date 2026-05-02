@@ -31,19 +31,25 @@
       </button>
     </div>
 
-    <div class="ranking-section" v-if="!isSearching && !hasSearchResults">
+    <div class="ranking-section">
       <h2 class="section-title">
-        今日热点排行榜
-        <span class="subtitle">实时更新 · 热度排行</span>
+        <template v-if="searchKeyword">
+          搜索结果
+          <span class="subtitle">关键词："{{ searchKeyword }}"</span>
+        </template>
+        <template v-else>
+          今日热点排行榜
+          <span class="subtitle">实时更新 · 热度排行</span>
+        </template>
       </h2>
-      <div class="ranking-list">
+      <div class="ranking-list" v-if="displayNews.length > 0">
         <div 
           v-for="(news, index) in displayNews" 
           :key="news.id"
           class="ranking-item"
           @contextmenu.prevent="handleRightClick($event, news)"
         >
-          <div class="ranking-number" :class="{ 'top-three': index < 3 }">
+          <div class="ranking-number" :class="{ 'top-three': index < 3 && !searchKeyword }">
             {{ index + 1 }}
           </div>
           <router-link :to="'/detail/' + news.id" class="ranking-content">
@@ -58,34 +64,6 @@
               </div>
             </div>
             <div class="ranking-image" v-if="news.images && news.images[0]">
-              <img :src="news.images[0]" :alt="news.title" />
-            </div>
-          </router-link>
-        </div>
-      </div>
-    </div>
-
-    <div class="search-results-section" v-else-if="isSearching || hasSearchResults">
-      <h2 class="section-title">
-        搜索结果
-        <span class="subtitle">关键词："{{ searchKeyword }}"</span>
-      </h2>
-      <div class="search-results-list" v-if="searchResults.length > 0">
-        <div 
-          v-for="(news, index) in searchResults" 
-          :key="news.id"
-          class="search-item"
-          @contextmenu.prevent="handleRightClick($event, news)"
-        >
-          <router-link :to="'/detail/' + news.id" class="search-content">
-            <div class="search-info">
-              <h3 class="search-title">{{ news.title }}</h3>
-              <div class="search-meta">
-                <span class="search-category">{{ news.category }}</span>
-                <span class="search-hot">🔥 {{ formatHotScore(news.hotScore) }}</span>
-              </div>
-            </div>
-            <div class="search-image" v-if="news.images && news.images[0]">
               <img :src="news.images[0]" :alt="news.title" />
             </div>
           </router-link>
@@ -163,7 +141,7 @@
 </template>
 
 <script>
-  import { mapState } from 'vuex'
+  import { mapState, mapActions } from 'vuex'
   import config from '../../config'
 
   const basePath = config.basePath
@@ -185,22 +163,26 @@
       ...mapState({
         hotNews: state => state.hotNews,
         searchKeyword: state => state.searchKeyword,
-        searchResults: state => state.searchResults,
         currentCategory: state => state.hotNewsCategory,
         rightClickMenu: state => state.rightClickMenu
       }),
-      isSearching: function () {
-        return this.$route.query && this.$route.query.q
-      },
-      hasSearchResults: function () {
-        return this.searchResults.length > 0 || (this.searchKeyword && this.searchKeyword.trim())
-      },
       displayNews: function () {
-        return this.hotNews
+        const keyword = this.searchKeyword && this.searchKeyword.trim()
+        if (!keyword) {
+          return this.hotNews
+        }
+        return this.hotNews.filter(news => 
+          news.title.toLowerCase().includes(keyword.toLowerCase()) ||
+          (news.category && news.category.toLowerCase().includes(keyword.toLowerCase()))
+        )
       }
     },
     methods: {
+      ...mapActions({
+        setSearchKeyword: 'SET_SEARCH_KEYWORD'
+      }),
       switchCategory: function (category) {
+        this.$store.dispatch('SET_SEARCH_KEYWORD', '')
         fetchHotNews(this.$store, category)
       },
       formatHotScore: function (score) {
@@ -269,24 +251,18 @@
       }
     },
     preFetch: function (store, route) {
-      if (route.query && route.query.q) {
-        return store.dispatch('SEARCH_NEWS', route.query.q)
-      }
       return fetchHotNews(store, 'all')
     },
     beforeMount: function () {
-      if (this.$route.query && this.$route.query.q) {
-        this.$store.dispatch('SEARCH_NEWS', this.$route.query.q)
-      } else {
-        fetchHotNews(this.$store, 'all')
-      }
+      this.$store.dispatch('SET_SEARCH_KEYWORD', '')
+      fetchHotNews(this.$store, 'all')
     },
     watch: {
-      '$route': function (to, from) {
-        if (to.query && to.query.q) {
-          this.$store.dispatch('SEARCH_NEWS', to.query.q)
-        } else {
-          fetchHotNews(this.$store, 'all')
+      searchKeyword: function (newKeyword) {
+        if (!newKeyword || !newKeyword.trim()) {
+          if (this.$route.query && this.$route.query.q) {
+            this.$router.replace({ path: '/hot', query: {} })
+          }
         }
       }
     }
@@ -457,83 +433,6 @@
   }
 
   .ranking-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .search-results-list {
-    background-color: #fff;
-    margin: 0 16px 20px;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  }
-
-  .search-item {
-    display: flex;
-    align-items: center;
-    padding: 16px;
-    border-bottom: 1px solid #f0f0f0;
-    transition: background-color 0.2s ease;
-  }
-
-  .search-item:last-child {
-    border-bottom: none;
-  }
-
-  .search-item:hover {
-    background-color: #fafafa;
-  }
-
-  .search-content {
-    display: flex;
-    align-items: center;
-    flex: 1;
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .search-info {
-    flex: 1;
-    margin-right: 12px;
-  }
-
-  .search-title {
-    font-size: 15px;
-    color: #333;
-    margin-bottom: 8px;
-    line-height: 1.4;
-    font-weight: 500;
-  }
-
-  .search-meta {
-    display: flex;
-    align-items: center;
-    font-size: 12px;
-  }
-
-  .search-category {
-    padding: 2px 8px;
-    background-color: #e8f5fc;
-    color: #009dd7;
-    border-radius: 4px;
-    margin-right: 12px;
-  }
-
-  .search-hot {
-    color: #ff6b6b;
-  }
-
-  .search-image {
-    width: 80px;
-    height: 60px;
-    border-radius: 8px;
-    overflow: hidden;
-    flex-shrink: 0;
-  }
-
-  .search-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -742,14 +641,12 @@
       margin: 16px 12px 8px;
     }
 
-    .ranking-list,
-    .search-results-list {
+    .ranking-list {
       margin: 0 12px 16px;
       border-radius: 8px;
     }
 
-    .ranking-item,
-    .search-item {
+    .ranking-item {
       padding: 12px;
     }
 
@@ -759,13 +656,11 @@
       font-size: 14px;
     }
 
-    .ranking-title,
-    .search-title {
+    .ranking-title {
       font-size: 14px;
     }
 
-    .ranking-image,
-    .search-image {
+    .ranking-image {
       width: 70px;
       height: 52px;
     }
