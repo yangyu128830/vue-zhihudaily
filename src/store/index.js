@@ -4,6 +4,33 @@ import * as api from './api'
 
 Vue.use(Vuex)
 
+const READING_SETTINGS_KEY = 'zhihuDailyReadingSettings'
+
+const defaultReadingSettings = {
+  mode: 'light',
+  fontSizeLevel: 2,
+  lineSpacingLevel: 1
+}
+
+function loadReadingSettings () {
+  try {
+    const saved = localStorage.getItem(READING_SETTINGS_KEY)
+    if (saved) {
+      const parsed = JSON.parse(saved)
+      return {
+        mode: parsed.mode || 'light',
+        fontSizeLevel: parsed.fontSizeLevel || 2,
+        lineSpacingLevel: parsed.lineSpacingLevel || 1
+      }
+    }
+  } catch (e) {
+    console.error('Failed to load reading settings:', e)
+  }
+  return { ...defaultReadingSettings }
+}
+
+const initialReadingSettings = loadReadingSettings()
+
 const store = new Vuex.Store({
   state: {
     list: [],
@@ -30,6 +57,12 @@ const store = new Vuex.Store({
       x: 0,
       y: 0,
       news: null
+    },
+    readingSettings: {
+      visible: false,
+      mode: initialReadingSettings.mode,
+      fontSizeLevel: initialReadingSettings.fontSizeLevel,
+      lineSpacingLevel: initialReadingSettings.lineSpacingLevel
     }
   },
   actions: {
@@ -227,6 +260,29 @@ const store = new Vuex.Store({
 
     HIDE_RIGHT_CLICK_MENU ({ commit, state }) {
       commit('SET_RIGHT_CLICK_MENU', { visible: false, x: 0, y: 0, news: null })
+    },
+
+    SHOW_READING_SETTINGS ({ commit, state }) {
+      commit('SET_READING_SETTINGS_VISIBLE', true)
+    },
+
+    HIDE_READING_SETTINGS ({ commit, state }) {
+      commit('SET_READING_SETTINGS_VISIBLE', false)
+    },
+
+    SET_READING_MODE ({ commit, state }, mode) {
+      commit('SET_READING_MODE', mode)
+      commit('SAVE_READING_SETTINGS')
+    },
+
+    SET_FONT_SIZE_LEVEL ({ commit, state }, level) {
+      commit('SET_FONT_SIZE_LEVEL', level)
+      commit('SAVE_READING_SETTINGS')
+    },
+
+    SET_LINE_SPACING_LEVEL ({ commit, state }, level) {
+      commit('SET_LINE_SPACING_LEVEL', level)
+      commit('SAVE_READING_SETTINGS')
     }
   },
   mutations: {
@@ -334,6 +390,35 @@ const store = new Vuex.Store({
     REMOVE_NEWS_FROM_LIST (state, newsId) {
       state.hotNews = state.hotNews.filter(item => item.id !== newsId)
       state.searchResults = state.searchResults.filter(item => item.id !== newsId)
+    },
+
+    SET_READING_SETTINGS_VISIBLE (state, visible) {
+      state.readingSettings.visible = visible
+    },
+
+    SET_READING_MODE (state, mode) {
+      state.readingSettings.mode = mode
+    },
+
+    SET_FONT_SIZE_LEVEL (state, level) {
+      state.readingSettings.fontSizeLevel = level
+    },
+
+    SET_LINE_SPACING_LEVEL (state, level) {
+      state.readingSettings.lineSpacingLevel = level
+    },
+
+    SAVE_READING_SETTINGS (state) {
+      try {
+        const settings = {
+          mode: state.readingSettings.mode,
+          fontSizeLevel: state.readingSettings.fontSizeLevel,
+          lineSpacingLevel: state.readingSettings.lineSpacingLevel
+        }
+        localStorage.setItem(READING_SETTINGS_KEY, JSON.stringify(settings))
+      } catch (e) {
+        console.error('Failed to save reading settings:', e)
+      }
     }
   }
 })
