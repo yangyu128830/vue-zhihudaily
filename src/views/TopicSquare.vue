@@ -383,7 +383,7 @@
   .topic-square-page {
     background-color: #f5f5f5;
     min-height: calc(100vh - 56px);
-    padding: 24px 16px;
+    padding: 80px 16px 24px;
     box-sizing: border-box;
   }
 
