@@ -979,3 +979,238 @@ export const mockHotNewsSociety = hotNewsSociety
 export const mockHotNewsDetails = hotNewsDetails
 export const mockBlackList = blackListData
 export const mockNotInterested = notInterestedData
+
+const premiumAuthors = [
+  {
+    id: 2001,
+    name: '前端架构师',
+    avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=senior%20frontend%20architect%20portrait%20avatar%20professional%20tech%20expert&image_size=square',
+    bio: '15年前端经验，曾就职于多家大厂，专注于性能优化和架构设计，分享最实用的前端技术',
+    followers: 125600,
+    following: 89,
+    posts: 567,
+    verified: '资深前端专家',
+    tags: ['JavaScript', 'Vue', 'React', '性能优化']
+  },
+  {
+    id: 2002,
+    name: '产品思维',
+    avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=product%20manager%20thinker%20portrait%20avatar%20creative%20designer&image_size=square',
+    bio: '前大厂产品总监，专注于产品思维培养和用户体验设计，助你打造用户喜爱的产品',
+    followers: 89500,
+    following: 156,
+    posts: 423,
+    verified: '产品专家',
+    tags: ['产品设计', '用户体验', '产品思维', '交互设计']
+  },
+  {
+    id: 2003,
+    name: '数据科学家',
+    avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=data%20scientist%20portrait%20avatar%20analytics%20machine%20learning%20expert&image_size=square',
+    bio: '算法工程师出身，专注于机器学习和数据分析，用数据驱动决策，让数据说话',
+    followers: 67800,
+    following: 67,
+    posts: 345,
+    verified: '数据专家',
+    tags: ['机器学习', 'Python', '数据分析', '人工智能']
+  },
+  {
+    id: 2004,
+    name: '全栈开发者',
+    avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=full%20stack%20developer%20portrait%20avatar%20coding%20programmer%20expert&image_size=square',
+    bio: '从前端到后端，从客户端到服务端，全栈开发实战经验分享，帮你成为全能程序员',
+    followers: 156700,
+    following: 234,
+    posts: 892,
+    verified: '全栈专家',
+    tags: ['Node.js', 'Vue', 'React', 'MongoDB']
+  },
+  {
+    id: 2005,
+    name: '设计美学',
+    avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=design%20aesthetic%20portrait%20avatar%20creative%20artist%20ui%20designer&image_size=square',
+    bio: '视觉设计师，专注于UI/UX设计和视觉美学，分享设计理念和实用技巧',
+    followers: 78900,
+    following: 123,
+    posts: 256,
+    verified: '设计专家',
+    tags: ['UI设计', '视觉设计', 'Figma', '设计系统']
+  },
+  {
+    id: 2006,
+    name: '安全攻防',
+    avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cyber%20security%20expert%20portrait%20avatar%20hacker%20protection%20specialist&image_size=square',
+    bio: '网络安全专家，专注于Web安全和渗透测试，教你如何保护你的应用和数据',
+    followers: 45600,
+    following: 45,
+    posts: 178,
+    verified: '安全专家',
+    tags: ['网络安全', 'Web安全', '渗透测试', '安全防护']
+  }
+]
+
+const userFollowing = {
+  9999: []
+}
+
+const privateMessages = {}
+
+const hotTopics = [
+  {
+    id: 3001,
+    name: '前端技术',
+    icon: '💻',
+    description: '探讨前端开发的最新技术趋势、框架选型、性能优化等话题',
+    heat: 156780,
+    articleCount: 2345,
+    tags: ['JavaScript', 'Vue', 'React', 'CSS', 'HTML'],
+    color: '#009dd7',
+    trending: true
+  },
+  {
+    id: 3002,
+    name: '人工智能',
+    icon: '🤖',
+    description: 'AI技术前沿动态、机器学习实战、大模型应用与发展趋势',
+    heat: 234560,
+    articleCount: 3456,
+    tags: ['AI', '机器学习', '深度学习', '大模型', 'ChatGPT'],
+    color: '#ff6b6b',
+    trending: true
+  },
+  {
+    id: 3003,
+    name: '产品设计',
+    icon: '🎨',
+    description: '产品思维、用户体验设计、交互设计方法论与最佳实践',
+    heat: 98760,
+    articleCount: 1890,
+    tags: ['产品经理', 'UX', 'UI', '交互设计', '用户研究'],
+    color: '#52c41a',
+    trending: false
+  },
+  {
+    id: 3004,
+    name: '编程语言',
+    icon: '📝',
+    description: '各种编程语言的特性对比、最佳实践、性能优化技巧',
+    heat: 87650,
+    articleCount: 1567,
+    tags: ['TypeScript', 'Python', 'Go', 'Rust', 'Java'],
+    color: '#faad14',
+    trending: false
+  },
+  {
+    id: 3005,
+    name: '架构设计',
+    icon: '🏗️',
+    description: '系统架构设计、微服务、分布式系统、高可用架构实践',
+    heat: 76540,
+    articleCount: 1234,
+    tags: ['微服务', '分布式', '高可用', '系统设计', 'DDD'],
+    color: '#722ed1',
+    trending: false
+  },
+  {
+    id: 3006,
+    name: '数据科学',
+    icon: '📊',
+    description: '数据分析、数据可视化、统计学、数据驱动决策',
+    heat: 65430,
+    articleCount: 987,
+    tags: ['数据分析', 'Python', 'SQL', '可视化', '统计学'],
+    color: '#13c2c2',
+    trending: false
+  },
+  {
+    id: 3007,
+    name: 'DevOps',
+    icon: '🔧',
+    description: '持续集成、持续部署、容器化、云原生技术实践',
+    heat: 54320,
+    articleCount: 756,
+    tags: ['Docker', 'Kubernetes', 'CI/CD', '云原生', '自动化'],
+    color: '#eb2f96',
+    trending: false
+  },
+  {
+    id: 3008,
+    name: '移动开发',
+    icon: '📱',
+    description: 'iOS、Android、Flutter、React Native跨平台开发',
+    heat: 43210,
+    articleCount: 543,
+    tags: ['iOS', 'Android', 'Flutter', 'React Native', '小程序'],
+    color: '#fa8c16',
+    trending: false
+  }
+]
+
+const topicSubscriptions = {
+  9999: []
+}
+
+const topicArticles = {
+  3001: [
+    {
+      id: 4001,
+      title: 'Vue 3 组合式 API 深度解析',
+      author: { id: 2001, name: '前端架构师', avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=senior%20frontend%20architect%20portrait%20avatar%20professional%20tech%20expert&image_size=square' },
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=vue%203%20composition%20api%20code%20tutorial%20banner&image_size=landscape_16_9',
+      excerpt: '深入理解 Vue 3 组合式 API 的设计理念和最佳实践...',
+      likes: 2345,
+      comments: 156,
+      publishTime: '2小时前',
+      hot: true
+    },
+    {
+      id: 4002,
+      title: 'React 性能优化完全指南',
+      author: { id: 2004, name: '全栈开发者', avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=full%20stack%20developer%20portrait%20avatar%20coding%20programmer%20expert&image_size=square' },
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=react%20performance%20optimization%20code%20analysis&image_size=landscape_16_9',
+      excerpt: '从渲染原理到实践技巧，全面提升 React 应用性能...',
+      likes: 1876,
+      comments: 98,
+      publishTime: '5小时前',
+      hot: false
+    }
+  ],
+  3002: [
+    {
+      id: 4003,
+      title: '大模型时代的程序员生存指南',
+      author: { id: 2003, name: '数据科学家', avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=data%20scientist%20portrait%20avatar%20analytics%20machine%20learning%20expert&image_size=square' },
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ai%20large%20model%20programmer%20future%20technology&image_size=landscape_16_9',
+      excerpt: 'AI 崛起，程序员该如何转型和提升自己...',
+      likes: 5678,
+      comments: 456,
+      publishTime: '1天前',
+      hot: true
+    }
+  ],
+  3003: [
+    {
+      id: 4004,
+      title: '优秀产品经理的思维模型',
+      author: { id: 2002, name: '产品思维', avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=product%20manager%20thinker%20portrait%20avatar%20creative%20designer&image_size=square' },
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=product%20thinking%20mindset%20framework%20methodology&image_size=landscape_16_9',
+      excerpt: '从用户思维到数据思维，构建产品经理的核心能力...',
+      likes: 3456,
+      comments: 234,
+      publishTime: '2天前',
+      hot: true
+    }
+  ]
+}
+
+const articleLikes = {}
+const articleComments = {}
+
+export const mockPremiumAuthors = premiumAuthors
+export const mockUserFollowing = userFollowing
+export const mockPrivateMessages = privateMessages
+export const mockHotTopics = hotTopics
+export const mockTopicSubscriptions = topicSubscriptions
+export const mockTopicArticles = topicArticles
+export const mockArticleLikes = articleLikes
+export const mockArticleComments = articleComments

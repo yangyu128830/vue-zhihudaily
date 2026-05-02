@@ -18,6 +18,9 @@
           <router-link to="/hot" class="nav-item" :class="{ active: isHotPage }">
             今日热点
           </router-link>
+          <router-link to="/square" class="nav-item" :class="{ active: isSquarePage }">
+            话题广场
+          </router-link>
           <router-link to="/personal" class="nav-item" :class="{ active: isPersonalPage }">
             个人中心
           </router-link>
@@ -84,6 +87,9 @@
       },
       isPersonalPage: function () {
         return this.$route.path === '/personal' || this.$route.path === '/daily/personal'
+      },
+      isSquarePage: function () {
+        return this.$route.path === '/square' || this.$route.path === '/daily/square'
       }
     },
     methods: {

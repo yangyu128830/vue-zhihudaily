@@ -17,7 +17,15 @@ import {
   mockHotNewsSociety,
   mockHotNewsDetails,
   mockBlackList,
-  mockNotInterested
+  mockNotInterested,
+  mockPremiumAuthors,
+  mockUserFollowing,
+  mockPrivateMessages,
+  mockHotTopics,
+  mockTopicSubscriptions,
+  mockTopicArticles,
+  mockArticleLikes,
+  mockArticleComments
 } from './mockData'
 
 const delay = (ms = 300) => new Promise(resolve => setTimeout(resolve, ms))
@@ -351,5 +359,152 @@ export const reportNews = (newsId, reason) => {
   return delay().then(() => {
     console.log(`新闻 ${newsId} 已被举报，原因：${reason}`)
     return { data: { success: true, message: '举报已提交，感谢您的反馈' } }
+  })
+}
+
+export const fetchPremiumAuthors = () => {
+  return delay().then(() => {
+    const userFollowing = mockUserFollowing[mockCurrentUser.id] || []
+    const authors = mockPremiumAuthors.map(author => ({
+      ...author,
+      isFollowing: userFollowing.indexOf(author.id) > -1
+    }))
+    return { data: authors }
+  })
+}
+
+export const toggleFollow = (authorId, userId) => {
+  return delay().then(() => {
+    if (!mockUserFollowing[userId]) {
+      mockUserFollowing[userId] = []
+    }
+    const index = mockUserFollowing[userId].indexOf(authorId)
+    if (index > -1) {
+      mockUserFollowing[userId].splice(index, 1)
+      return { data: { following: false, message: '已取消关注' } }
+    } else {
+      mockUserFollowing[userId].push(authorId)
+      return { data: { following: true, message: '关注成功' } }
+    }
+  })
+}
+
+export const sendPrivateMessage = (toUserId, fromUserId, content) => {
+  return delay().then(() => {
+    const followingList = mockUserFollowing[toUserId] || []
+    const isFollowingBack = followingList.indexOf(fromUserId) > -1
+    const messageKey = [fromUserId, toUserId].sort().join('_')
+    
+    if (!mockPrivateMessages[messageKey]) {
+      mockPrivateMessages[messageKey] = []
+    }
+    
+    const userMessages = mockPrivateMessages[messageKey].filter(
+      msg => msg.from === fromUserId
+    )
+    
+    if (!isFollowingBack && userMessages.length >= 1) {
+      return Promise.reject(new Error('对方未关注你，只能发送一条私信'))
+    }
+    
+    const message = {
+      id: Date.now(),
+      from: fromUserId,
+      to: toUserId,
+      content,
+      time: new Date().toLocaleString(),
+      read: false
+    }
+    
+    mockPrivateMessages[messageKey].push(message)
+    return { data: { success: true, message: '发送成功' } }
+  })
+}
+
+export const fetchHotTopics = () => {
+  return delay().then(() => {
+    const subscriptions = mockTopicSubscriptions[mockCurrentUser.id] || []
+    const topics = mockHotTopics.map(topic => ({
+      ...topic,
+      isSubscribed: subscriptions.indexOf(topic.id) > -1
+    }))
+    return { data: topics }
+  })
+}
+
+export const toggleTopicSubscription = (topicId, userId) => {
+  return delay().then(() => {
+    if (!mockTopicSubscriptions[userId]) {
+      mockTopicSubscriptions[userId] = []
+    }
+    const index = mockTopicSubscriptions[userId].indexOf(topicId)
+    if (index > -1) {
+      mockTopicSubscriptions[userId].splice(index, 1)
+      return { data: { subscribed: false, message: '已取消订阅' } }
+    } else {
+      mockTopicSubscriptions[userId].push(topicId)
+      return { data: { subscribed: true, message: '订阅成功' } }
+    }
+  })
+}
+
+export const fetchTopicArticles = (topicId) => {
+  return delay().then(() => {
+    const articles = mockTopicArticles[topicId] || []
+    const articlesWithLikeStatus = articles.map(article => {
+      var likeData = mockArticleLikes[article.id] || { count: article.likes, users: [] }
+      var isLiked = likeData.users && likeData.users.indexOf(mockCurrentUser.id) > -1
+      return {
+        ...article,
+        isLiked: isLiked,
+        currentLikes: likeData.count,
+        comments: mockArticleComments[article.id] || []
+      }
+    })
+    return { data: articlesWithLikeStatus }
+  })
+}
+
+export const toggleArticleLike = (articleId, userId) => {
+  return delay().then(() => {
+    if (!mockArticleLikes[articleId]) {
+      var allArticles = Object.values(mockTopicArticles).reduce(function (acc, arr) {
+        return acc.concat(arr)
+      }, [])
+      var article = allArticles.find(function (a) { return a.id === articleId })
+      mockArticleLikes[articleId] = {
+        count: article && article.likes ? article.likes : 0,
+        users: []
+      }
+    }
+    const index = mockArticleLikes[articleId].users.indexOf(userId)
+    if (index > -1) {
+      mockArticleLikes[articleId].users.splice(index, 1)
+      mockArticleLikes[articleId].count--
+      return { data: { liked: false, count: mockArticleLikes[articleId].count } }
+    } else {
+      mockArticleLikes[articleId].users.push(userId)
+      mockArticleLikes[articleId].count++
+      return { data: { liked: true, count: mockArticleLikes[articleId].count } }
+    }
+  })
+}
+
+export const addArticleComment = (articleId, comment) => {
+  return delay().then(() => {
+    if (!mockArticleComments[articleId]) {
+      mockArticleComments[articleId] = []
+    }
+    const newComment = {
+      id: Date.now(),
+      userId: comment.userId,
+      userName: comment.userName,
+      userAvatar: comment.userAvatar,
+      content: comment.content,
+      time: comment.time || new Date().toLocaleString(),
+      likes: 0
+    }
+    mockArticleComments[articleId].push(newComment)
+    return { data: newComment }
   })
 }
