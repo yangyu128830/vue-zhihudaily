@@ -7,6 +7,7 @@ import List from '../views/List.vue'
 import Detail from '../views/Detail.vue'
 import UserProfile from '../views/UserProfile.vue'
 import PersonalCenter from '../views/PersonalCenter.vue'
+import HotNews from '../views/HotNews.vue'
 import config from '../../config'
 
 // const basePath = '/'   // 部署在根目录下直接使用/
@@ -32,6 +33,10 @@ export default new Router({
 		{
 			path: basePath,
 			component: List
+		},
+		{
+			path: basePath + 'hot',
+			component: HotNews
 		},
 		{
 			path: basePath + 'detail/:id',

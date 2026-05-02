@@ -10,7 +10,14 @@ import {
   mockComments,
   mockUserPosts,
   mockUserLikedStories,
-  mockUserFavoritedStories
+  mockUserFavoritedStories,
+  mockHotNewsOverall,
+  mockHotNewsTech,
+  mockHotNewsEntertainment,
+  mockHotNewsSociety,
+  mockHotNewsDetails,
+  mockBlackList,
+  mockNotInterested
 } from './mockData'
 
 const delay = (ms = 300) => new Promise(resolve => setTimeout(resolve, ms))
@@ -39,7 +46,7 @@ export const fetchBefore = (date) => {
 
 export const fetchDetail = (id) => {
   return delay().then(() => {
-    const detail = mockDetails[id]
+    const detail = mockDetails[id] || mockHotNewsDetails[id]
     if (detail) {
       return { data: detail }
     }
@@ -222,5 +229,101 @@ export const fetchUserFavoritedStories = (userId) => {
       return null
     }).filter(Boolean)
     return { data: stories }
+  })
+}
+
+export const fetchHotNews = (category = 'all') => {
+  return delay().then(() => {
+    let data
+    switch (category) {
+      case 'tech':
+        data = mockHotNewsTech
+        break
+      case 'entertainment':
+        data = mockHotNewsEntertainment
+        break
+      case 'society':
+        data = mockHotNewsSociety
+        break
+      default:
+        data = mockHotNewsOverall
+    }
+    const filteredData = data.filter(item => 
+      !mockBlackList.includes(item.id) && 
+      !mockNotInterested.includes(item.id)
+    )
+    return { data: filteredData }
+  })
+}
+
+export const fetchHotNewsDetail = (id) => {
+  return delay().then(() => {
+    const detail = mockHotNewsDetails[id] || mockDetails[id]
+    if (detail) {
+      return { data: detail }
+    }
+    return {
+      data: {
+        body: '<div class="content"><h2>新闻详情</h2><p>这是 ID 为 ' + id + ' 的新闻内容。</p></div>',
+        image_source: 'Mock Data',
+        title: '新闻标题 ' + id,
+        image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=abstract%20article%20banner%20gradient%20blue&image_size=landscape_16_9',
+        share_url: 'http://daily.zhihu.com/story/' + id,
+        js: [],
+        ga_prefix: '000000',
+        images: [],
+        type: 0,
+        id: id,
+        css: []
+      }
+    }
+  })
+}
+
+export const searchNews = (keyword) => {
+  return delay().then(() => {
+    const allNews = []
+      .concat(mockHotNewsOverall)
+      .concat(mockHotNewsTech)
+      .concat(mockHotNewsEntertainment)
+      .concat(mockHotNewsSociety)
+      .filter((news, index, self) => 
+        index === self.findIndex(n => n.id === news.id)
+      )
+    
+    const results = allNews.filter(news => 
+      news.title.toLowerCase().includes(keyword.toLowerCase()) ||
+      (news.category && news.category.includes(keyword))
+    ).filter(item => 
+      !mockBlackList.includes(item.id) && 
+      !mockNotInterested.includes(item.id)
+    )
+    
+    return { data: results }
+  })
+}
+
+export const addToBlackList = (newsId) => {
+  return delay().then(() => {
+    if (!mockBlackList.includes(newsId)) {
+      mockBlackList.push(newsId)
+    }
+    return { data: { success: true, blackList: [...mockBlackList] } }
+  })
+}
+
+export const addToNotInterested = (newsId) => {
+  return delay().then(() => {
+    if (!mockNotInterested.includes(newsId)) {
+      mockNotInterested.push(newsId)
+    }
+    return { data: { success: true, notInterested: [...mockNotInterested] } }
+  })
+}
+
+export const reportNews = (newsId, reason) => {
+  return delay().then(() => {
+    console.log(`新闻 ${newsId} 已被举报，原因：${reason}`)
+    return { data: { success: true, message: '举报已提交，感谢您的反馈' } }
   })
 }
