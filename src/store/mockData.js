@@ -1214,3 +1214,145 @@ export const mockTopicSubscriptions = topicSubscriptions
 export const mockTopicArticles = topicArticles
 export const mockArticleLikes = articleLikes
 export const mockArticleComments = articleComments
+
+const readingHistory = {
+  9999: [
+    {
+      id: 9712634,
+      title: '设计语言的演变：从拟物化到扁平化再到现在',
+      images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20minimalist%20design%20language%20evolution%20colorful%20ui%20elements&image_size=square'],
+      type: 0,
+      ga_prefix: '050115',
+      readAt: '2026-05-01 15:30:00',
+      scrollPosition: 200,
+      readingDuration: 125
+    },
+    {
+      id: 9712628,
+      title: '深入理解 JavaScript 异步编程模型',
+      images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=javascript%20code%20asynchronous%20programming%20concept%20visualization&image_size=square'],
+      type: 0,
+      ga_prefix: '050114',
+      readAt: '2026-05-01 14:20:00',
+      scrollPosition: 350,
+      readingDuration: 180
+    },
+    {
+      id: 9712618,
+      title: 'Vue 3 组合式 API 最佳实践指南',
+      images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=vue%203%20composition%20api%20code%20screen%20programming%20blue%20theme&image_size=square'],
+      type: 0,
+      ga_prefix: '050113',
+      readAt: '2026-04-30 18:45:00',
+      scrollPosition: 150,
+      readingDuration: 210
+    },
+    {
+      id: 9712609,
+      title: '前端性能优化：从理论到实践',
+      images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=web%20performance%20optimization%20speedometer%20fast%20loading&image_size=square'],
+      type: 0,
+      ga_prefix: '050112',
+      readAt: '2026-04-30 16:30:00',
+      scrollPosition: 400,
+      readingDuration: 150
+    },
+    {
+      id: 9712600,
+      title: 'TypeScript 类型体操入门教程',
+      images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=typescript%20type%20system%20code%20editor%20syntax%20highlighting&image_size=square'],
+      type: 0,
+      ga_prefix: '050111',
+      readAt: '2026-04-29 10:15:00',
+      scrollPosition: 80,
+      readingDuration: 90
+    },
+    {
+      id: 9712590,
+      title: 'React Hooks 深度解析与实战技巧',
+      images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=react%20hooks%20code%20snippet%20programming%20yellow%20theme&image_size=square'],
+      type: 0,
+      ga_prefix: '043015',
+      readAt: '2026-04-28 14:00:00',
+      scrollPosition: 250,
+      readingDuration: 195
+    },
+    {
+      id: 9712585,
+      title: 'CSS Grid vs Flexbox：布局方案对比',
+      images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=css%20grid%20flexbox%20layout%20design%20comparison%20visual&image_size=square'],
+      type: 0,
+      ga_prefix: '043014',
+      readAt: '2026-04-27 11:30:00',
+      scrollPosition: 100,
+      readingDuration: 160
+    }
+  ]
+}
+
+const recentReading = {
+  9999: [
+    {
+      id: 9712634,
+      title: '设计语言的演变：从拟物化到扁平化再到现在',
+      images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20minimalist%20design%20language%20evolution%20colorful%20ui%20elements&image_size=square'],
+      type: 0,
+      ga_prefix: '050115',
+      readAt: '2026-05-01 15:30:00',
+      scrollPosition: 200,
+      readingDuration: 125,
+      readProgress: 35
+    },
+    {
+      id: 9712628,
+      title: '深入理解 JavaScript 异步编程模型',
+      images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=javascript%20code%20asynchronous%20programming%20concept%20visualization&image_size=square'],
+      type: 0,
+      ga_prefix: '050114',
+      readAt: '2026-05-01 14:20:00',
+      scrollPosition: 350,
+      readingDuration: 180,
+      readProgress: 60
+    },
+    {
+      id: 9712618,
+      title: 'Vue 3 组合式 API 最佳实践指南',
+      images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=vue%203%20composition%20api%20code%20screen%20programming%20blue%20theme&image_size=square'],
+      type: 0,
+      ga_prefix: '050113',
+      readAt: '2026-04-30 18:45:00',
+      scrollPosition: 150,
+      readingDuration: 210,
+      readProgress: 25
+    }
+  ]
+}
+
+const readingStatistics = {
+  9999: {
+    weeklyReadCount: 12,
+    weeklyReadDuration: 2400,
+    totalReadCount: 156,
+    totalReadDuration: 42300,
+    dailyStats: {
+      '2026-04-26': { count: 1, duration: 120 },
+      '2026-04-27': { count: 2, duration: 340 },
+      '2026-04-28': { count: 1, duration: 195 },
+      '2026-04-29': { count: 1, duration: 90 },
+      '2026-04-30': { count: 2, duration: 360 },
+      '2026-05-01': { count: 2, duration: 305 },
+      '2026-05-02': { count: 3, duration: 990 }
+    },
+    categoryStats: {
+      '技术': 85,
+      '设计': 45,
+      '产品': 26
+    },
+    avgReadDurationPerArticle: 270,
+    mostActiveTimeSlot: '晚上 8-10 点'
+  }
+}
+
+export const mockReadingHistory = readingHistory
+export const mockRecentReading = recentReading
+export const mockReadingStatistics = readingStatistics

@@ -39,7 +39,12 @@ const store = new Vuex.Store({
     topicArticles: [],
     activeTopic: null,
     showMessageModal: false,
-    messageTargetUser: null
+    messageTargetUser: null,
+    readingHistory: [],
+    readingStatistics: null,
+    recentReading: [],
+    batchSelectionMode: false,
+    selectedItems: []
   },
   actions: {
 
@@ -346,6 +351,106 @@ const store = new Vuex.Store({
 
     HIDE_MESSAGE_MODAL ({ commit, state }) {
       commit('SET_MESSAGE_MODAL', { show: false, targetUser: null })
+    },
+
+    FETCH_READING_HISTORY ({ commit, state }) {
+      if (!state.currentUser) {
+        return Promise.reject('请先登录')
+      }
+      return api.fetchReadingHistory(state.currentUser.id)
+        .then(({ data }) => {
+          commit('SET_READING_HISTORY', data)
+        })
+    },
+
+    FETCH_RECENT_READING ({ commit, state }) {
+      if (!state.currentUser) {
+        return Promise.reject('请先登录')
+      }
+      return api.fetchRecentReading(state.currentUser.id)
+        .then(({ data }) => {
+          commit('SET_RECENT_READING', data)
+        })
+    },
+
+    FETCH_READING_STATISTICS ({ commit, state }) {
+      if (!state.currentUser) {
+        return Promise.reject('请先登录')
+      }
+      return api.fetchReadingStatistics(state.currentUser.id)
+        .then(({ data }) => {
+          commit('SET_READING_STATISTICS', data)
+        })
+    },
+
+    RECORD_READING_PROGRESS ({ commit, state }, { storyId, scrollPosition, readingDuration }) {
+      if (!state.currentUser) {
+        return Promise.reject('请先登录')
+      }
+      return api.recordReadingProgress({
+        userId: state.currentUser.id,
+        storyId: storyId,
+        scrollPosition: scrollPosition || 0,
+        readingDuration: readingDuration || 0
+      })
+    },
+
+    BATCH_DELETE_READING_HISTORY ({ commit, state }, storyIds) {
+      if (!state.currentUser) {
+        return Promise.reject('请先登录')
+      }
+      return api.batchDeleteReadingHistory(state.currentUser.id, storyIds)
+        .then(({ data }) => {
+          commit('REMOVE_READING_HISTORY_ITEMS', storyIds)
+          return data
+        })
+    },
+
+    BATCH_DELETE_LIKES ({ commit, state }, storyIds) {
+      if (!state.currentUser) {
+        return Promise.reject('请先登录')
+      }
+      return api.batchDeleteLikes(state.currentUser.id, storyIds)
+        .then(({ data }) => {
+          commit('REMOVE_LIKED_ITEMS', storyIds)
+          return data
+        })
+    },
+
+    BATCH_DELETE_FAVORITES ({ commit, state }, storyIds) {
+      if (!state.currentUser) {
+        return Promise.reject('请先登录')
+      }
+      return api.batchDeleteFavorites(state.currentUser.id, storyIds)
+        .then(({ data }) => {
+          commit('REMOVE_FAVORITED_ITEMS', storyIds)
+          return data
+        })
+    },
+
+    SET_BATCH_SELECTION_MODE ({ commit }, enabled) {
+      commit('SET_BATCH_SELECTION_MODE', enabled)
+    },
+
+    TOGGLE_ITEM_SELECTION ({ commit, state }, itemId) {
+      const index = state.selectedItems.indexOf(itemId)
+      if (index > -1) {
+        commit('REMOVE_SELECTED_ITEM', itemId)
+      } else {
+        commit('ADD_SELECTED_ITEM', itemId)
+      }
+    },
+
+    TOGGLE_SELECT_ALL_ITEMS ({ commit, state }, allItemIds) {
+      if (state.selectedItems.length === allItemIds.length) {
+        commit('CLEAR_SELECTED_ITEMS')
+      } else {
+        commit('SET_SELECTED_ITEMS', allItemIds)
+      }
+    },
+
+    CLEAR_SELECTED_ITEMS ({ commit }) {
+      commit('CLEAR_SELECTED_ITEMS')
     }
   },
   mutations: {
@@ -520,6 +625,67 @@ const store = new Vuex.Store({
     SET_MESSAGE_MODAL (state, { show, targetUser }) {
       state.showMessageModal = show
       state.messageTargetUser = targetUser
+    },
+
+    SET_READING_HISTORY (state, data) {
+      state.readingHistory = data
+    },
+
+    SET_RECENT_READING (state, data) {
+      state.recentReading = data
+    },
+
+    SET_READING_STATISTICS (state, data) {
+      state.readingStatistics = data
+    },
+
+    REMOVE_READING_HISTORY_ITEMS (state, storyIds) {
+      state.readingHistory = state.readingHistory.filter(item => 
+        !storyIds.includes(item.id)
+      )
+      state.recentReading = state.recentReading.filter(item => 
+        !storyIds.includes(item.id)
+      )
+    },
+
+    REMOVE_LIKED_ITEMS (state, storyIds) {
+      state.userLikedStories = state.userLikedStories.filter(item => 
+        !storyIds.includes(item.id)
+      )
+    },
+
+    REMOVE_FAVORITED_ITEMS (state, storyIds) {
+      state.userFavoritedStories = state.userFavoritedStories.filter(item => 
+        !storyIds.includes(item.id)
+      )
+    },
+
+    SET_BATCH_SELECTION_MODE (state, enabled) {
+      state.batchSelectionMode = enabled
+      if (!enabled) {
+        state.selectedItems = []
+      }
+    },
+
+    ADD_SELECTED_ITEM (state, itemId) {
+      if (state.selectedItems.indexOf(itemId) === -1) {
+        state.selectedItems.push(itemId)
+      }
+    },
+
+    REMOVE_SELECTED_ITEM (state, itemId) {
+      const index = state.selectedItems.indexOf(itemId)
+      if (index > -1) {
+        state.selectedItems.splice(index, 1)
+      }
+    },
+
+    SET_SELECTED_ITEMS (state, itemIds) {
+      state.selectedItems = itemIds
+    },
+
+    CLEAR_SELECTED_ITEMS (state) {
+      state.selectedItems = []
     }
   }
 })
