@@ -44,7 +44,32 @@ const store = new Vuex.Store({
     readingStatistics: null,
     recentReading: [],
     batchSelectionMode: false,
-    selectedItems: []
+    selectedItems: [],
+    notifications: [],
+    activeNotificationType: 'all'
+  },
+  getters: {
+    unreadNotificationCount: function (state) {
+      return state.notifications.filter(n => !n.isRead).length
+    },
+    interactionNotifications: function (state) {
+      return state.notifications.filter(n => n.type === 'interaction')
+    },
+    platformNotifications: function (state) {
+      return state.notifications.filter(n => n.type === 'platform')
+    },
+    subscriptionNotifications: function (state) {
+      return state.notifications.filter(n => n.type === 'subscription')
+    },
+    unreadInteractionCount: function (state) {
+      return state.notifications.filter(n => n.type === 'interaction' && !n.isRead).length
+    },
+    unreadPlatformCount: function (state) {
+      return state.notifications.filter(n => n.type === 'platform' && !n.isRead).length
+    },
+    unreadSubscriptionCount: function (state) {
+      return state.notifications.filter(n => n.type === 'subscription' && !n.isRead).length
+    }
   },
   actions: {
 
@@ -451,6 +476,75 @@ const store = new Vuex.Store({
 
     CLEAR_SELECTED_ITEMS ({ commit }) {
       commit('CLEAR_SELECTED_ITEMS')
+    },
+
+    FETCH_NOTIFICATIONS ({ commit, state }) {
+      if (!state.currentUser) {
+        return Promise.reject('请先登录')
+      }
+      return api.fetchNotifications(state.currentUser.id)
+        .then(({data}) => {
+          commit('SET_NOTIFICATIONS', data)
+        })
+    },
+
+    FETCH_NOTIFICATIONS_BY_TYPE ({ commit, state }, type) {
+      if (!state.currentUser) {
+        return Promise.reject('请先登录')
+      }
+      return api.fetchNotificationsByType(state.currentUser.id, type)
+        .then(({data}) => {
+          commit('SET_NOTIFICATIONS', data)
+          commit('SET_ACTIVE_NOTIFICATION_TYPE', type)
+        })
+    },
+
+    MARK_NOTIFICATION_AS_READ ({ commit, state }, notificationId) {
+      if (!state.currentUser) {
+        return Promise.reject('请先登录')
+      }
+      return api.markNotificationAsRead(state.currentUser.id, notificationId)
+        .then(({data}) => {
+          commit('MARK_NOTIFICATION_READ', notificationId)
+          return data
+        })
+    },
+
+    MARK_ALL_NOTIFICATIONS_AS_READ ({ commit, state }) {
+      if (!state.currentUser) {
+        return Promise.reject('请先登录')
+      }
+      return api.markAllNotificationsAsRead(state.currentUser.id)
+        .then(({data}) => {
+          commit('MARK_ALL_NOTIFICATIONS_READ')
+          return data
+        })
+    },
+
+    MARK_NOTIFICATIONS_AS_READ_BY_TYPE ({ commit, state }, type) {
+      if (!state.currentUser) {
+        return Promise.reject('请先登录')
+      }
+      return api.markNotificationsAsReadByType(state.currentUser.id, type)
+        .then(({data}) => {
+          commit('MARK_NOTIFICATIONS_READ_BY_TYPE', type)
+          return data
+        })
+    },
+
+    DELETE_NOTIFICATION ({ commit, state }, notificationId) {
+      if (!state.currentUser) {
+        return Promise.reject('请先登录')
+      }
+      return api.deleteNotification(state.currentUser.id, notificationId)
+        .then(({data}) => {
+          commit('REMOVE_NOTIFICATION', notificationId)
+          return data
+        })
+    },
+
+    SET_ACTIVE_NOTIFICATION_TYPE ({ commit }, type) {
+      commit('SET_ACTIVE_NOTIFICATION_TYPE', type)
     }
   },
   mutations: {
@@ -686,6 +780,39 @@ const store = new Vuex.Store({
 
     CLEAR_SELECTED_ITEMS (state) {
       state.selectedItems = []
+    },
+
+    SET_NOTIFICATIONS (state, data) {
+      state.notifications = data
+    },
+
+    SET_ACTIVE_NOTIFICATION_TYPE (state, type) {
+      state.activeNotificationType = type
+    },
+
+    MARK_NOTIFICATION_READ (state, notificationId) {
+      const notification = state.notifications.find(n => n.id === notificationId)
+      if (notification) {
+        notification.isRead = true
+      }
+    },
+
+    MARK_ALL_NOTIFICATIONS_READ (state) {
+      state.notifications.forEach(n => {
+        n.isRead = true
+      })
+    },
+
+    MARK_NOTIFICATIONS_READ_BY_TYPE (state, type) {
+      state.notifications.forEach(n => {
+        if (n.type === type) {
+          n.isRead = true
+        }
+      })
+    },
+
+    REMOVE_NOTIFICATION (state, notificationId) {
+      state.notifications = state.notifications.filter(n => n.id !== notificationId)
     }
   }
 })

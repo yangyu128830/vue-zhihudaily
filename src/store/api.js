@@ -28,7 +28,8 @@ import {
   mockArticleComments,
   mockReadingHistory,
   mockRecentReading,
-  mockReadingStatistics
+  mockReadingStatistics,
+  mockNotifications
 } from './mockData'
 
 const delay = (ms = 300) => new Promise(resolve => setTimeout(resolve, ms))
@@ -713,5 +714,68 @@ export const batchDeleteFavorites = (userId, storyIds) => {
     })
     
     return { data: { success: true, deletedCount: storyIds.length } }
+  })
+}
+
+export const fetchNotifications = (userId) => {
+  return delay().then(() => {
+    const notifications = mockNotifications[userId] || []
+    const sortedNotifications = [...notifications].sort((a, b) => {
+      return new Date(b.time) - new Date(a.time)
+    })
+    return { data: sortedNotifications }
+  })
+}
+
+export const fetchNotificationsByType = (userId, type) => {
+  return delay().then(() => {
+    const allNotifications = mockNotifications[userId] || []
+    const filteredNotifications = allNotifications.filter(n => n.type === type)
+    const sortedNotifications = [...filteredNotifications].sort((a, b) => {
+      return new Date(b.time) - new Date(a.time)
+    })
+    return { data: sortedNotifications }
+  })
+}
+
+export const markNotificationAsRead = (userId, notificationId) => {
+  return delay().then(() => {
+    const notifications = mockNotifications[userId] || []
+    const notification = notifications.find(n => n.id === notificationId)
+    if (notification) {
+      notification.isRead = true
+    }
+    return { data: { success: true, message: '已标记为已读' } }
+  })
+}
+
+export const markAllNotificationsAsRead = (userId) => {
+  return delay().then(() => {
+    const notifications = mockNotifications[userId] || []
+    notifications.forEach(n => {
+      n.isRead = true
+    })
+    return { data: { success: true, message: '所有通知已标记为已读' } }
+  })
+}
+
+export const markNotificationsAsReadByType = (userId, type) => {
+  return delay().then(() => {
+    const notifications = mockNotifications[userId] || []
+    notifications.forEach(n => {
+      if (n.type === type) {
+        n.isRead = true
+      }
+    })
+    return { data: { success: true, message: `${type}类通知已标记为已读` } }
+  })
+}
+
+export const deleteNotification = (userId, notificationId) => {
+  return delay().then(() => {
+    if (mockNotifications[userId]) {
+      mockNotifications[userId] = mockNotifications[userId].filter(n => n.id !== notificationId)
+    }
+    return { data: { success: true, message: '通知已删除' } }
   })
 }
