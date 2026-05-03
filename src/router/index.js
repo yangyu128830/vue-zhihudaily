@@ -9,6 +9,7 @@ import UserProfile from '../views/UserProfile.vue'
 import PersonalCenter from '../views/PersonalCenter.vue'
 import HotNews from '../views/HotNews.vue'
 import TopicSquare from '../views/TopicSquare.vue'
+import Notifications from '../views/Notifications.vue'
 import config from '../../config'
 
 // const basePath = '/'   // 部署在根目录下直接使用/
@@ -54,6 +55,10 @@ export default new Router({
 		{
 			path: basePath + 'square',
 			component: TopicSquare
+		},
+		{
+			path: basePath + 'notifications',
+			component: Notifications
 		}
 	]
 })

@@ -48,6 +48,12 @@
         </div>
         
         <div class="user-area">
+          <div class="notification-area" v-if="currentUser">
+            <router-link to="/notifications" class="notification-btn" :class="{ 'has-unread': hasUnreadNotifications }">
+              <span class="notification-icon">🔔</span>
+              <span class="unread-badge" v-if="unreadCount > 0">{{ unreadCount > 99 ? '99+' : unreadCount }}</span>
+            </router-link>
+          </div>
           <div class="user-info" v-if="currentUser">
             <router-link to="/personal" class="user-link">
               <img :src="currentUser.avatar" alt="" class="user-avatar">
@@ -90,6 +96,15 @@
       },
       isSquarePage: function () {
         return this.$route.path === '/square' || this.$route.path === '/daily/square'
+      },
+      isNotificationPage: function () {
+        return this.$route.path === '/notifications' || this.$route.path === '/daily/notifications'
+      },
+      unreadCount: function () {
+        return this.$store.getters.unreadNotificationCount
+      },
+      hasUnreadNotifications: function () {
+        return this.unreadCount > 0
       }
     },
     methods: {
@@ -261,6 +276,49 @@
     display: flex;
     align-items: center;
     margin-left: 20px;
+  }
+  .notification-area {
+    display: flex;
+    align-items: center;
+    margin-right: 16px;
+  }
+  .notification-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  .notification-btn:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+  .notification-btn.has-unread {
+    background-color: rgba(255, 255, 255, 0.35);
+  }
+  .notification-icon {
+    font-size: 18px;
+  }
+  .unread-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background-color: #ff4d4f;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 18px;
+    text-align: center;
+    box-shadow: 0 0 0 2px #009dd7;
   }
   .user-info {
     display: flex;

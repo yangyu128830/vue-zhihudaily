@@ -1356,3 +1356,182 @@ const readingStatistics = {
 export const mockReadingHistory = readingHistory
 export const mockRecentReading = recentReading
 export const mockReadingStatistics = readingStatistics
+
+const notifications = {
+  9999: [
+    {
+      id: 1001,
+      type: 'interaction',
+      subtype: 'comment',
+      title: '新评论',
+      content: '用户 "JavaScript 大师" 评论了你的文章',
+      source: {
+        id: 9712634,
+        type: 'story',
+        title: '设计语言的演变：从拟物化到扁平化再到现在',
+        author: '前端小达人'
+      },
+      fromUser: {
+        id: 1002,
+        name: 'JavaScript 大师',
+        avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=senior%20software%20engineer%20portrait%20avatar%20coding%20expert&image_size=square'
+      },
+      time: '2026-05-03 14:30:00',
+      isRead: false
+    },
+    {
+      id: 1002,
+      type: 'interaction',
+      subtype: 'like',
+      title: '获得点赞',
+      content: '用户 "Vue 核心开发者" 点赞了你的文章',
+      source: {
+        id: 9712628,
+        type: 'story',
+        title: '深入理解 JavaScript 异步编程模型',
+        author: '我的账号'
+      },
+      fromUser: {
+        id: 1003,
+        name: 'Vue 核心开发者',
+        avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=young%20talented%20developer%20portrait%20avatar%20vue%20framework&image_size=square'
+      },
+      time: '2026-05-03 12:15:00',
+      isRead: false
+    },
+    {
+      id: 1003,
+      type: 'interaction',
+      subtype: 'follow',
+      title: '新关注',
+      content: '用户 "性能优化专家" 关注了你',
+      source: null,
+      fromUser: {
+        id: 1004,
+        name: '性能优化专家',
+        avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=expert%20engineer%20portrait%20avatar%20performance%20optimization&image_size=square'
+      },
+      time: '2026-05-02 18:45:00',
+      isRead: false
+    },
+    {
+      id: 1004,
+      type: 'interaction',
+      subtype: 'comment_reply',
+      title: '收到回复',
+      content: '用户 "TypeScript 布道者" 回复了你的评论',
+      source: {
+        id: 9712618,
+        type: 'story',
+        title: 'Vue 3 组合式 API 最佳实践指南',
+        author: 'Vue 核心开发者'
+      },
+      fromUser: {
+        id: 1005,
+        name: 'TypeScript 布道者',
+        avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tech%20evangelist%20portrait%20avatar%20typescript%20programming&image_size=square'
+      },
+      time: '2026-05-02 15:20:00',
+      isRead: true
+    },
+    {
+      id: 1005,
+      type: 'platform',
+      subtype: 'version',
+      title: '版本更新',
+      content: '知乎日报 v2.5.0 版本已发布，新增了消息通知功能和性能优化',
+      source: null,
+      fromUser: null,
+      time: '2026-05-01 10:00:00',
+      isRead: false
+    },
+    {
+      id: 1006,
+      type: 'platform',
+      subtype: 'activity',
+      title: '活动上线',
+      content: '「技术创作者计划」活动已上线，参与投稿赢取丰厚奖励',
+      source: {
+        id: 'activity_1',
+        type: 'activity',
+        title: '技术创作者计划'
+      },
+      fromUser: null,
+      time: '2026-04-28 09:30:00',
+      isRead: true
+    },
+    {
+      id: 1007,
+      type: 'platform',
+      subtype: 'content',
+      title: '内容调整',
+      content: '你之前浏览的文章 "React Hooks 深度解析" 已被作者更新',
+      source: {
+        id: 9712590,
+        type: 'story',
+        title: 'React Hooks 深度解析与实战技巧',
+        author: '前端小达人'
+      },
+      fromUser: null,
+      time: '2026-04-27 16:00:00',
+      isRead: true
+    },
+    {
+      id: 1008,
+      type: 'subscription',
+      subtype: 'author',
+      title: '关注作者更新',
+      content: '你关注的作者 "前端架构师" 发布了新文章',
+      source: {
+        id: 9800001,
+        type: 'story',
+        title: '2026年最值得关注的十大前端技术趋势',
+        author: '前端架构师'
+      },
+      fromUser: {
+        id: 2001,
+        name: '前端架构师',
+        avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=senior%20frontend%20architect%20portrait%20avatar%20professional%20tech%20expert&image_size=square'
+      },
+      time: '2026-05-03 09:00:00',
+      isRead: false
+    },
+    {
+      id: 1009,
+      type: 'subscription',
+      subtype: 'topic',
+      title: '话题更新',
+      content: '你订阅的话题 "前端技术" 有了新的热门文章',
+      source: {
+        id: 3001,
+        type: 'topic',
+        title: '前端技术'
+      },
+      fromUser: null,
+      time: '2026-05-02 20:30:00',
+      isRead: true
+    },
+    {
+      id: 1010,
+      type: 'subscription',
+      subtype: 'author',
+      title: '关注作者更新',
+      content: '你关注的作者 "全栈开发者" 发布了新文章',
+      source: {
+        id: 9800002,
+        type: 'story',
+        title: 'AI大模型爆发式增长，程序员该如何应对？',
+        author: '全栈开发者'
+      },
+      fromUser: {
+        id: 2004,
+        name: '全栈开发者',
+        avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=full%20stack%20developer%20portrait%20avatar%20coding%20programmer%20expert&image_size=square'
+      },
+      time: '2026-05-01 14:20:00',
+      isRead: true
+    }
+  ]
+}
+
+export const mockNotifications = notifications
