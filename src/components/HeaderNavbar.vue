@@ -48,8 +48,8 @@
         </div>
         
         <div class="user-area">
-          <div class="notification-area" v-if="currentUser">
-            <router-link to="/notifications" class="notification-btn" :class="{ 'has-unread': hasUnreadNotifications }">
+          <div class="notification-area">
+            <router-link to="/notifications" class="notification-btn" :class="{ 'has-unread': hasUnreadNotifications, 'is-current-page': isNotificationPage }">
               <span class="notification-icon">🔔</span>
               <span class="unread-badge" v-if="unreadCount > 0">{{ unreadCount > 99 ? '99+' : unreadCount }}</span>
             </router-link>
@@ -300,9 +300,18 @@
   }
   .notification-btn.has-unread {
     background-color: rgba(255, 255, 255, 0.35);
+    animation: pulse 2s infinite;
+  }
+  .notification-btn.is-current-page {
+    background-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
   }
   .notification-icon {
     font-size: 18px;
+    animation: none;
+  }
+  .notification-btn.has-unread .notification-icon {
+    animation: ring 2s infinite;
   }
   .unread-badge {
     position: absolute;
@@ -319,6 +328,33 @@
     line-height: 18px;
     text-align: center;
     box-shadow: 0 0 0 2px #009dd7;
+    z-index: 1;
+  }
+  @keyframes ring {
+    0%, 100% { transform: rotate(0deg); }
+    10%, 30% { transform: rotate(10deg); }
+    20%, 40% { transform: rotate(-10deg); }
+    50% { transform: rotate(0deg); }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(255, 77, 79, 0); }
+  }
+  .theme-dark .notification-btn {
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+  .theme-dark .notification-btn:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+  }
+  .theme-dark .notification-btn.has-unread {
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+  .theme-dark .notification-btn.is-current-page {
+    background-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4);
+  }
+  .theme-dark .unread-badge {
+    box-shadow: 0 0 0 2px #1a1a1a;
   }
   .user-info {
     display: flex;

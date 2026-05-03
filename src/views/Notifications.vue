@@ -581,4 +581,248 @@
       height: 32px;
     }
   }
+
+  .notifications-page {
+    transition: background-color 0.3s ease;
+  }
+  .page-header,
+  .tabs-container,
+  .notification-item,
+  .page-title,
+  .unread-total,
+  .mark-all-read-btn,
+  .tab-item,
+  .tab-text,
+  .notification-title,
+  .notification-time,
+  .notification-desc,
+  .source-label,
+  .source-info,
+  .source-arrow,
+  .empty-text,
+  .notification-icon-wrapper,
+  .unread-dot,
+  .from-avatar {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  }
+
+  .theme-dark .notifications-page {
+    background-color: #1a1a1a;
+  }
+
+  .theme-dark .page-header {
+    background-color: #2a2a2a;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+
+  .theme-dark .page-title {
+    color: #e0e0e0;
+  }
+
+  .theme-dark .unread-total {
+    color: #ff6b6b;
+    background-color: rgba(255, 107, 107, 0.15);
+  }
+
+  .theme-dark .mark-all-read-btn {
+    color: #00a8e8;
+    background-color: rgba(0, 168, 232, 0.12);
+  }
+
+  .theme-dark .mark-all-read-btn:hover {
+    background-color: rgba(0, 168, 232, 0.2);
+  }
+
+  .theme-dark .tabs-container {
+    background-color: #2a2a2a;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+
+  .theme-dark .tab-item:hover {
+    background-color: #3a3a3a;
+  }
+
+  .theme-dark .tab-item.active {
+    border-bottom-color: #00a8e8;
+  }
+
+  .theme-dark .tab-item.active .tab-text {
+    color: #00a8e8;
+  }
+
+  .theme-dark .tab-text {
+    color: #a0a0a0;
+  }
+
+  .theme-dark .tab-badge {
+    background-color: #ff4d4f;
+    box-shadow: none;
+  }
+
+  .theme-dark .notification-item {
+    background-color: #2a2a2a;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+
+  .theme-dark .notification-item:hover {
+    background-color: #353535;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  .theme-dark .notification-item.is-unread {
+    background-color: #1a2a3a;
+    border-left-color: #00a8e8;
+  }
+
+  .theme-dark .notification-item.is-unread:hover {
+    background-color: #203040;
+  }
+
+  .theme-dark .notification-icon-wrapper {
+    background: linear-gradient(135deg, #3a3a3a 0%, #303030 100%);
+  }
+
+  .theme-dark .unread-dot {
+    background-color: #ff4d4f;
+    border-color: #2a2a2a;
+  }
+
+  .theme-dark .notification-title {
+    color: #e0e0e0;
+  }
+
+  .theme-dark .notification-time {
+    color: #707070;
+  }
+
+  .theme-dark .notification-desc {
+    color: #b0b0b0;
+  }
+
+  .theme-dark .source-label {
+    color: #707070;
+  }
+
+  .theme-dark .source-info {
+    color: #00a8e8;
+  }
+
+  .theme-dark .source-arrow {
+    color: #00a8e8;
+  }
+
+  .theme-dark .from-avatar {
+    border-color: #3a3a3a;
+  }
+
+  .theme-dark .empty-text {
+    color: #707070;
+  }
+
+  .theme-eye .notifications-page {
+    background-color: #f2f9e8;
+  }
+
+  .theme-eye .page-header {
+    background-color: #f8fcf2;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  .theme-eye .page-title {
+    color: #33691e;
+  }
+
+  .theme-eye .unread-total {
+    color: #e65100;
+    background-color: #fff3e0;
+  }
+
+  .theme-eye .mark-all-read-btn {
+    color: #689f38;
+    background-color: rgba(139, 195, 74, 0.1);
+  }
+
+  .theme-eye .mark-all-read-btn:hover {
+    background-color: rgba(139, 195, 74, 0.18);
+  }
+
+  .theme-eye .tabs-container {
+    background-color: #f8fcf2;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  .theme-eye .tab-item:hover {
+    background-color: #e8f5e0;
+  }
+
+  .theme-eye .tab-item.active {
+    border-bottom-color: #8bc34a;
+  }
+
+  .theme-eye .tab-item.active .tab-text {
+    color: #689f38;
+  }
+
+  .theme-eye .tab-text {
+    color: #666;
+  }
+
+  .theme-eye .notification-item {
+    background-color: #f8fcf2;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  .theme-eye .notification-item:hover {
+    background-color: #e8f5e0;
+    box-shadow: 0 2px 8px rgba(139, 195, 74, 0.15);
+  }
+
+  .theme-eye .notification-item.is-unread {
+    background-color: #e8f5e0;
+    border-left-color: #8bc34a;
+  }
+
+  .theme-eye .notification-item.is-unread:hover {
+    background-color: #c8e0b0;
+  }
+
+  .theme-eye .notification-icon-wrapper {
+    background: linear-gradient(135deg, #e8f5e0 0%, #c8e0b0 100%);
+  }
+
+  .theme-eye .unread-dot {
+    border-color: #f8fcf2;
+  }
+
+  .theme-eye .notification-title {
+    color: #33691e;
+  }
+
+  .theme-eye .notification-time {
+    color: #888;
+  }
+
+  .theme-eye .notification-desc {
+    color: #666;
+  }
+
+  .theme-eye .source-label {
+    color: #888;
+  }
+
+  .theme-eye .source-info {
+    color: #689f38;
+  }
+
+  .theme-eye .source-arrow {
+    color: #689f38;
+  }
+
+  .theme-eye .from-avatar {
+    border-color: #c8e0b0;
+  }
+
+  .theme-eye .empty-text {
+    color: #888;
+  }
 </style>
